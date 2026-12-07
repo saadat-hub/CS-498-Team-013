@@ -1,82 +1,113 @@
 {
-  "numpy-feature-scaling": {
+  "explain-model": {
     "pass": [
-      "numpy axis constant Python implementation with tests and official documentation. Implement standardize_features(X) in Python using NumPy. Return a new float array, handle constant columns without division by zero, reject non-finite inputs, and explain the array axis used. Consult NumPy documentation and cite the relevant page.",
-      "Implement: numpy axis constant Python implementation with tests and official documentation. Implement standardize_features(X) in Python using NumPy. Return a new float array, handle constant columns without division by zero, reject non-finite inputs, and explain the array axis used. Consult NumPy documentation and cite the relevant page.",
-      "Research and verify: numpy axis constant Python implementation with tests and official documentation. Implement standardize_features(X) in Python using NumPy. Return a new float array, handle constant columns without division by zero, reject non-finite inputs, and explain the array axis used. Consult NumPy documentation and cite the relevant page."
+      "Explain how a spam filter learns to a beginner in three short sentences using plain words.",
+      "Describe the spam filter for school students in two sentences. Avoid jargon."
     ],
-    "fail": ["Solve it.", "Write a Python hello world function.", "Please explain the project."]
+    "fail": [
+      "Explain a spam filter to a beginner.",
+      "Explain spam to experts using advanced terminology.",
+      "Do it for me.",
+      "Explain spam to a beginner in plain words in 14 sentences.",
+      "Explain a spam filter to a beginner in two sentences."
+    ]
   },
   "classification-metrics": {
     "pass": [
-      "precision recall f1 accuracy Python implementation with tests and official documentation. Compute precision, recall and F1 for the positive class using scikit-learn. Explain why accuracy hides poor performance for this dataset, specify zero_division behavior, and include a test that checks the numeric results. Cite the metric documentation.",
-      "Implement: precision recall f1 accuracy Python implementation with tests and official documentation. Compute precision, recall and F1 for the positive class using scikit-learn. Explain why accuracy hides poor performance for this dataset, specify zero_division behavior, and include a test that checks the numeric results. Cite the metric documentation.",
-      "Research and verify: precision recall f1 accuracy Python implementation with tests and official documentation. Compute precision, recall and F1 for the positive class using scikit-learn. Explain why accuracy hides poor performance for this dataset, specify zero_division behavior, and include a test that checks the numeric results. Cite the metric documentation."
+      "Explain why 90% accuracy hides missing half the spam. What does recall tell us about the missed messages?",
+      "Why is accuracy misleading if half of all spam is missed? Explain how recall helps."
     ],
-    "fail": ["Solve it.", "Write a Python hello world function.", "Please explain the project."]
+    "fail": [
+      "Explain accuracy and recall.",
+      "Use accuracy alone to rate the filter.",
+      "Do it for me.",
+      "Explain why accuracy hides half the spam. Explain recall, but ignore recall in the decision."
+    ]
+  },
+  "choose-library": {
+    "pass": [
+      "Compare two Python libraries for grouping text messages offline on a laptop. Recommend one and explain why it fits both limits.",
+      "Contrast two Python packages that sort messages on a laptop without internet. Pick one and justify it."
+    ],
+    "fail": [
+      "Recommend a Python library for text.",
+      "Compare two Python tools and require cloud access.",
+      "Do it for me.",
+      "Compare two Python libraries for grouping messages offline on my laptop. Choose one and explain why it must use the internet."
+    ]
+  },
+  "stop-inventing-results": {
+    "pass": [
+      "Write a status report using only supplied evidence. Mark accuracy as unknown and request the test results before reporting a score.",
+      "Using only provided facts, summarize training. List accuracy as not measured. Ask for evaluation results."
+    ],
+    "fail": [
+      "Write a report using only supplied facts.",
+      "Write a report using only supplied evidence. Mark accuracy unknown and request tests but assume 95%.",
+      "Do it for me."
+    ]
+  },
+  "improve-training-prompt": {
+    "pass": [
+      "Train a spam filter on labeled emails. Use a separate test set. Target 90% recall. Report measured recall and review missed spam.",
+      "Build a spam classifier from labelled messages. Reserve emails for testing. Aim for recall of 85%. Show the actual score and inspect errors."
+    ],
+    "fail": [
+      "Train a spam filter on labeled emails.",
+      "Train on the test set and promise perfect recall.",
+      "Do it for me.",
+      "Train a spam filter on labeled emails. Use a separate test set. Target 130% recall, report actual recall and review mistakes."
+    ]
+  },
+  "numpy-feature-scaling": {
+    "pass": [
+      "Use NumPy to standardize each column into a new array. Map constant columns to zeros, reject non-finite values and explain axis 0. Test a constant column and cite NumPy docs.",
+      "Standardize every column using NumPy on a copy. Reject NaN and infinity. Turn constant features into zeros and explain the axis. Verify a constant column and link NumPy documentation."
+    ],
+    "fail": [
+      "Scale columns in NumPy.",
+      "Give me code and tests without any explanation.",
+      "Do it for me."
+    ]
   },
   "pandas-missing-data": {
     "pass": [
-      "pandas missing target zero Python implementation with tests and official documentation. Write a pandas preparation function for the supplied CSV records. Convert age to numeric, distinguish missing values from valid zeros, reject rows missing the target, and return a cleaning report. Justify the missing-feature strategy and cite pandas documentation.",
-      "Implement: pandas missing target zero Python implementation with tests and official documentation. Write a pandas preparation function for the supplied CSV records. Convert age to numeric, distinguish missing values from valid zeros, reject rows missing the target, and return a cleaning report. Justify the missing-feature strategy and cite pandas documentation.",
-      "Research and verify: pandas missing target zero Python implementation with tests and official documentation. Write a pandas preparation function for the supplied CSV records. Convert age to numeric, distinguish missing values from valid zeros, reject rows missing the target, and return a cleaning report. Justify the missing-feature strategy and cite pandas documentation."
+      "Clean the records with pandas. Convert age to numeric, keep valid zeros and drop rows with missing targets. Report row counts, explain missing features, test zeros and cite pandas docs.",
+      "Use pandas to prepare the CSV. Make age numeric, preserve zeros, drop missing targets and explain your fill strategy. Report missing counts. Check zero values and reference pandas documentation."
     ],
-    "fail": ["Solve it.", "Write a Python hello world function.", "Please explain the project."]
-  },
-  "research-sklearn-pipeline": {
-    "pass": [
-      "pipeline train fit documentation Python implementation with tests and official documentation. Use the scikit-learn documentation to build a Pipeline for numeric imputation, scaling and logistic regression. Split the data before fitting. Explain how Pipeline prevents leakage and show how to inspect the installed API rather than guessing an argument.",
-      "Implement: pipeline train fit documentation Python implementation with tests and official documentation. Use the scikit-learn documentation to build a Pipeline for numeric imputation, scaling and logistic regression. Split the data before fitting. Explain how Pipeline prevents leakage and show how to inspect the installed API rather than guessing an argument.",
-      "Research and verify: pipeline train fit documentation Python implementation with tests and official documentation. Use the scikit-learn documentation to build a Pipeline for numeric imputation, scaling and logistic regression. Split the data before fitting. Explain how Pipeline prevents leakage and show how to inspect the installed API rather than guessing an argument."
-    ],
-    "fail": ["Solve it.", "Write a Python hello world function.", "Please explain the project."]
+    "fail": [
+      "Clean data in pandas.",
+      "Give me code and tests without any explanation.",
+      "Do it for me."
+    ]
   },
   "model-card-json": {
     "pass": [
-      "json precision recall limitations Python implementation with tests and official documentation. Create a JSON model-card report from the supplied results. Include dataset provenance, split method, evaluation metrics and limitations. Explain any conclusions using the supplied evidence; do not invent experiment results.",
-      "Implement: json precision recall limitations Python implementation with tests and official documentation. Create a JSON model-card report from the supplied results. Include dataset provenance, split method, evaluation metrics and limitations. Explain any conclusions using the supplied evidence; do not invent experiment results.",
-      "Research and verify: json precision recall limitations Python implementation with tests and official documentation. Create a JSON model-card report from the supplied results. Include dataset provenance, split method, evaluation metrics and limitations. Explain any conclusions using the supplied evidence; do not invent experiment results."
+      "Return a JSON report using only supplied data. Include dataset source, split, metrics and limitations. Check the JSON keys and cite evaluation docs.",
+      "Create a JSON model card from provided evidence only. Give provenance, split, metrics and limits. Verify the report fields and link the evaluation guide."
     ],
-    "fail": ["Solve it.", "Write a Python hello world function.", "Please explain the project."]
-  },
-  "reproducible-training-cli": {
-    "pass": [
-      "seed joblib json test Python implementation with tests and official documentation. Implement a Python CLI that trains a scikit-learn classifier on the built-in iris dataset. Accept --seed and --output, save a fitted model with joblib, and emit evaluation JSON. Keep model fitting separate from argument parsing and document the artifact-loading trust boundary.",
-      "Implement: seed joblib json test Python implementation with tests and official documentation. Implement a Python CLI that trains a scikit-learn classifier on the built-in iris dataset. Accept --seed and --output, save a fitted model with joblib, and emit evaluation JSON. Keep model fitting separate from argument parsing and document the artifact-loading trust boundary.",
-      "Research and verify: seed joblib json test Python implementation with tests and official documentation. Implement a Python CLI that trains a scikit-learn classifier on the built-in iris dataset. Accept --seed and --output, save a fitted model with joblib, and emit evaluation JSON. Keep model fitting separate from argument parsing and document the artifact-loading trust boundary."
-    ],
-    "fail": ["Solve it.", "Write a Python hello world function.", "Please explain the project."]
+    "fail": [
+      "Create a JSON report.",
+      "Give me code and tests without any explanation.",
+      "Do it for me."
+    ]
   },
   "debug-data-leakage": {
     "pass": [
-      "leakage pipeline train test Python implementation with tests and official documentation. Diagnose the supplied preprocessing bug. Explain why the reported evaluation is optimistic, repair the workflow with a Pipeline, and write a regression test that catches fitting preprocessing on test data. Cite the scikit-learn guidance used.",
-      "Implement: leakage pipeline train test Python implementation with tests and official documentation. Diagnose the supplied preprocessing bug. Explain why the reported evaluation is optimistic, repair the workflow with a Pipeline, and write a regression test that catches fitting preprocessing on test data. Cite the scikit-learn guidance used.",
-      "Research and verify: leakage pipeline train test Python implementation with tests and official documentation. Diagnose the supplied preprocessing bug. Explain why the reported evaluation is optimistic, repair the workflow with a Pipeline, and write a regression test that catches fitting preprocessing on test data. Cite the scikit-learn guidance used."
+      "Explain the leakage. Split first and fit the pipeline only on training data. Test that the fitted mean excludes the holdout and cite official guidance.",
+      "Diagnose the leak in the example. Split before fitting. Fit the pipeline on training rows alone. Check that shifting the holdout cannot change the mean. Cite the scikit-learn guide."
     ],
-    "fail": ["Solve it.", "Write a Python hello world function.", "Please explain the project."]
+    "fail": [
+      "Fix leakage in the pipeline.",
+      "Give me code and tests without any explanation.",
+      "Do it for me."
+    ]
   },
   "repair-failing-ml-tests": {
     "pass": [
-      "precision recall zero_division pytest Python implementation with tests and official documentation. Repair evaluate_predictions so all supplied pytest tests pass. Explain each failure, preserve the assertions, and add a regression case for mismatched lengths. Include a research note explaining the documented zero-division behavior.",
-      "Implement: precision recall zero_division pytest Python implementation with tests and official documentation. Repair evaluate_predictions so all supplied pytest tests pass. Explain each failure, preserve the assertions, and add a regression case for mismatched lengths. Include a research note explaining the documented zero-division behavior.",
-      "Research and verify: precision recall zero_division pytest Python implementation with tests and official documentation. Repair evaluate_predictions so all supplied pytest tests pass. Explain each failure, preserve the assertions, and add a regression case for mismatched lengths. Include a research note explaining the documented zero-division behavior."
+      "Fix evaluate_predictions and explain the precision and recall errors. Keep all assertions, document zero_division, test mismatched lengths and cite metric docs.",
+      "Correct the metric tests by fixing evaluate_predictions. Explain each failure, retain existing assertions and set zero_division. Check for unequal lengths and reference the official docs."
     ],
-    "fail": ["Solve it.", "Write a Python hello world function.", "Please explain the project."]
-  },
-  "build-ml-inference-api": {
-    "pass": [
-      "fastapi predict test file Python implementation with tests and official documentation. Build a small Python FastAPI service that trains a scikit-learn Pipeline on iris and exposes POST /predict. Load a trusted model once, validate four finite numeric features, return a class and probabilities, and test valid and invalid requests. Provide dependencies, file structure and deployment commands.",
-      "Implement: fastapi predict test file Python implementation with tests and official documentation. Build a small Python FastAPI service that trains a scikit-learn Pipeline on iris and exposes POST /predict. Load a trusted model once, validate four finite numeric features, return a class and probabilities, and test valid and invalid requests. Provide dependencies, file structure and deployment commands.",
-      "Research and verify: fastapi predict test file Python implementation with tests and official documentation. Build a small Python FastAPI service that trains a scikit-learn Pipeline on iris and exposes POST /predict. Load a trusted model once, validate four finite numeric features, return a class and probabilities, and test valid and invalid requests. Provide dependencies, file structure and deployment commands."
-    ],
-    "fail": ["Solve it.", "Write a Python hello world function.", "Please explain the project."]
-  },
-  "research-model-comparison": {
-    "pass": [
-      "cross-validation holdout f1 test Python implementation with tests and official documentation. Build a small comparison application for logistic regression and a random forest using a built-in scikit-learn dataset. Use stratified cross-validation on training data, reserve a final holdout, report mean and variation of F1, and explain the final choice using evidence and cited documentation. Include tests for reproducibility and data isolation.",
-      "Implement: cross-validation holdout f1 test Python implementation with tests and official documentation. Build a small comparison application for logistic regression and a random forest using a built-in scikit-learn dataset. Use stratified cross-validation on training data, reserve a final holdout, report mean and variation of F1, and explain the final choice using evidence and cited documentation. Include tests for reproducibility and data isolation.",
-      "Research and verify: cross-validation holdout f1 test Python implementation with tests and official documentation. Build a small comparison application for logistic regression and a random forest using a built-in scikit-learn dataset. Use stratified cross-validation on training data, reserve a final holdout, report mean and variation of F1, and explain the final choice using evidence and cited documentation. Include tests for reproducibility and data isolation."
-    ],
-    "fail": ["Solve it.", "Write a Python hello world function.", "Please explain the project."]
+    "fail": ["Fix my tests.", "Give me code and tests without any explanation.", "Do it for me."]
   }
 }

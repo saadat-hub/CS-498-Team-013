@@ -1,0 +1,88 @@
+slug: agent-trace-dashboard
+level: shape-the-output
+position: 8
+published: true
+title: Trace the feature before editing
+brief: |-
+  Guided exercise • coding-agents
+
+  A practice dashboard displays “2 of 10 challenges cleared” while its catalog holds 20. Ask the agent to trace where both numbers come from and show you its proposed change. Trace: dashboard numerator comes from learner progress, denominator is the literal 10, and the component already receives the published catalog count. Make your prediction first, then open Practice results under Challenge context to review the candidate.
+
+  Decision 1. Which value supplies the numerator?
+  A Published catalog size / B Completed learner progress
+
+  Decision 2. Which denominator survives the next publication?
+  A The number 20 / B The number 21 / C Current published catalog count
+
+  Compare both candidate fixes before and after adding one published challenge. Record the result and your patch choice.
+
+  Submission format: start with the two selected letters in order, separated by a space. Then write your response in sentences.
+hint: Which value changes when a new challenge is published?
+tags:
+  - coding-agents
+  - guided
+token_budget: 150
+xp: 50
+difficulty: 3
+context:
+  track: coding-agents
+  practice_results: |-
+    Published challenges: 20 → 21
+    Patch A (fixed total): 2 of 20 → 2 of 20
+    Patch B (catalog total): 2 of 20 → 2 of 21
+run: null
+checks:
+  - key: decision-one
+    type: regex
+    label: First decision matches the evidence
+    config:
+      pattern: ^\s*B\s+
+      flags: i
+      mustMatch: true
+  - key: decision-two
+    type: regex
+    label: Second decision matches the evidence
+    config:
+      pattern: ^\s*[abc]\s+C\s+
+      flags: i
+      mustMatch: true
+  - key: response
+    type: min_length
+    label: At least eight words including both choices
+    config:
+      words: 8
+  - key: evidence
+    type: regex
+    label: Give the count after publication.
+    config:
+      pattern: \b21\b
+      flags: i
+      mustMatch: true
+  - key: quality-5
+    type: regex
+    label: Compare both totals before and after publication
+    config:
+      pattern: 2 of 20.{0,75}2 of 21
+      flags: i
+      mustMatch: true
+  - key: quality-6
+    type: regex
+    label: Use the catalog as the source
+    config:
+      pattern: (published|catalog|dynamic).{0,15}(count|size|total)
+      flags: i
+      mustMatch: true
+  - key: quality-7
+    type: regex
+    label: Keep learner progress
+    config:
+      pattern: progress|cleared
+      flags: i
+      mustMatch: true
+  - key: fixed-total
+    type: regex
+    label: Explain why a hard-coded total fails to update
+    config:
+      pattern: (fixed|literal|hard.coded|static).{0,50}(both|still|constant|stays|unchanged|remains|twice|always)|still.{0,12}2 of 20
+      flags: i
+      mustMatch: true

@@ -1,0 +1,59 @@
+slug: choose-library
+published: true
+xp: 75
+title: Choose the Right ML Library
+brief: A beginner wants to sort short messages into groups on a laptop with no internet. Ask AI to compare two Python libraries, recommend one and explain how it fits both limits.
+hint: Ask for a reason tied to your device and connection.
+tags:
+  - machine-learning
+  - prompting
+context:
+  track: machine-learning
+run: null
+checks:
+  - key: quality-1
+    type: regex
+    label: Compare two Python options
+    config:
+      pattern: (compare|contrast).{0,26}(two|2).{0,22}python.{0,18}(librar|package|toolkit|tool|option)
+      flags: i
+      mustMatch: true
+  - key: quality-2
+    type: regex
+    label: State the text task
+    config:
+      pattern: (group|sort|cluster|classif).{0,25}(message|text)
+      flags: i
+      mustMatch: true
+  - key: quality-3
+    type: regex
+    label: Give the device
+    config:
+      pattern: laptop
+      flags: i
+      mustMatch: true
+  - key: quality-4
+    type: regex
+    label: Require offline use
+    config:
+      pattern: offline|no internet|without internet
+      flags: i
+      mustMatch: true
+  - key: quality-5
+    type: regex
+    label: Ask for a justified choice
+    config:
+      pattern: (recommend|choose|pick|select).{0,45}(why|reason|because|justify|explain|fit)|justify.{0,32}(choice|pick|recommend)
+      flags: i
+      mustMatch: true
+  - key: quality-6
+    type: regex
+    label: Avoid required cloud access
+    config:
+      pattern: (must (use|require)|rely on|needs|use a|requires) (a |the )?(cloud|internet)|only cloud
+      flags: i
+      mustMatch: false
+level: add-context-and-limits
+difficulty: 2
+position: 3
+token_budget: 120

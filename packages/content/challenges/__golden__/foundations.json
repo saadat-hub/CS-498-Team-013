@@ -1,0 +1,91 @@
+{
+  "hello-function": {
+    "pass": [
+      "Write a Python function to reverse a string.",
+      "In Python, create a function that takes text and returns it backwards."
+    ],
+    "fail": [
+      "Python reverse function",
+      "Write a Python function to sort a list.",
+      "Help me.",
+      "Write a Python function to reverse a string but use JavaScript instead."
+    ]
+  },
+  "return-the-max": {
+    "pass": [
+      "Find the maximum in a JavaScript array. Return null if the array is empty.",
+      "In JS, return the largest number in an array. Throw an error for empty input."
+    ],
+    "fail": [
+      "JavaScript empty",
+      "Find the maximum in a JavaScript array.",
+      "Help me.",
+      "Find the minimum in a JavaScript array. Return null when empty."
+    ]
+  },
+  "no-libraries": {
+    "pass": [
+      "Build a Python task manager using only the standard library. Add, list and delete tasks.",
+      "Create a Python todo app with no external packages. Let users add, list and remove tasks."
+    ],
+    "fail": [
+      "Python standard library add",
+      "Build a Python task manager with add and delete.",
+      "Help me.",
+      "Build a Python task list using only the standard library. Add and delete tasks."
+    ]
+  },
+  "edge-case-hunter": {
+    "pass": [
+      "Write an email validator that returns false for empty input.",
+      "Validate email addresses. Reject blank input with an error."
+    ],
+    "fail": ["validate edge case", "Validate emails and consider edge cases.", "Help me."]
+  },
+  "json-only": {
+    "pass": ["Return a user profile as JSON only.", "Generate only JSON for a sample user record."],
+    "fail": [
+      "json only",
+      "Return a user profile as text.",
+      "Help me.",
+      "Return a user profile as JSON only, then add an explanation."
+    ]
+  },
+  "one-file-no-chatter": {
+    "pass": [
+      "Return an HTML page in one file, one fenced code block, no explanation.",
+      "Build a complete HTML page as a single file. Give one HTML code block without prose."
+    ],
+    "fail": ["html single file", "Write an HTML page in a single file.", "Help me."]
+  },
+  "read-the-error": {
+    "pass": [
+      "Explain why the supplied TypeError occurs and show a fix.",
+      "For the supplied TypeError, identify the root cause and give a correction."
+    ],
+    "fail": ["TypeError fix why", "Explain the TypeError.", "Help me."]
+  },
+  "one-change-at-a-time": {
+    "pass": ["Replace var with let only.", "Change var to let, keeping everything else unchanged."],
+    "fail": ["var let unchanged", "Replace var with const and refactor.", "Help me."]
+  },
+  "weekend-app-spec": {
+    "pass": [
+      "Build a React task app to add and delete tasks. Include the file structure and run instructions.",
+      "Create a Flask app where users add tasks and edit them. Show the folder layout and steps to start it."
+    ],
+    "fail": ["React feature file", "Build a React task app with a file tree.", "Help me."]
+  },
+  "make-it-testable": {
+    "pass": [
+      "Write a pure function to sum numbers. Test an empty list and explain any coverage gaps.",
+      "Implement a pure function that totals numbers. Check an empty array and describe what the tests miss."
+    ],
+    "fail": [
+      "function test gap",
+      "Write a function and test it.",
+      "Help me.",
+      "Write a pure function to reverse text. Test empty strings and identify gaps."
+    ]
+  }
+}

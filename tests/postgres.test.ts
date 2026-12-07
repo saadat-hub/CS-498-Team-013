@@ -25,7 +25,7 @@ it.skipIf(!process.env.TEST_DATABASE_URL)(
       try {
         const r = await ctx.app.inject({ method: 'GET', url: '/api/v1/challenges/hello-function' });
         expect(r.statusCode).toBe(200);
-        expect(r.json().checks).toHaveLength(3);
+        expect(r.json().checks).toHaveLength(5);
       } finally {
         await ctx.app.close();
       }

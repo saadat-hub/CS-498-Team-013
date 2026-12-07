@@ -1,0 +1,245 @@
+{
+  "which-tool-gets-you-there": {
+    "pass": ["A B The lunches cost $135. The dining page can reflect a change to tonight’s hours."],
+    "fail": [
+      "A B The lunches cost $135. Ask the offline chatbot for tonight’s hours because it always knows when the hall closes.",
+      "A B The bill is $135. I would use the page if the usual answer looked off.",
+      "A B",
+      "X B The lunches cost $135. The dining page can reflect a change to tonight’s hours.",
+      "A X The lunches cost $135. The dining page can reflect a change to tonight’s hours."
+    ]
+  },
+  "did-it-book-the-room": {
+    "pass": [
+      "C A The assistant has no booking connection and the portal shows no record. I will check Studio B and confirm only after the portal records the booking."
+    ],
+    "fail": [
+      "A B Studio B is booked for 4. Announce it even though the portal is empty.",
+      "C A The portal is blank. I’ll tell everyone Studio B is probably ours pending an update.",
+      "C A",
+      "X A The assistant has no booking connection and the portal shows no record. I will check Studio B and confirm only after the portal records the booking.",
+      "C X The assistant has no booking connection and the portal shows no record. I will check Studio B and confirm only after the portal records the booking."
+    ]
+  },
+  "study-planner-conflict": {
+    "pass": [
+      "B A Plan my Monday 6–7 p.m. review for Wednesday’s quiz. Use 40 minutes for practice and 20 for correcting mistakes.",
+      "B A Plan practice on Monday 6 to 7 pm. Spend 37 minutes on exercises and 23 minutes reviewing errors."
+    ],
+    "fail": [
+      "B A Plan Monday from 6 to 8 p.m. with an hour each for practice and review.",
+      "B A Put practice on Monday evening and fit review in afterward if possible.",
+      "B A",
+      "X A Plan my Monday 6–7 p.m. review for Wednesday’s quiz. Use 40 minutes for practice and 20 for correcting mistakes.",
+      "B X Plan my Monday 6–7 p.m. review for Wednesday’s quiz. Use 40 minutes for practice and 20 for correcting mistakes.",
+      "B A Plan practice on Monday 6 to 7 pm. Spend 37 minutes on exercises and 33 minutes reviewing errors."
+    ]
+  },
+  "handoff-for-a-teammate": {
+    "pass": [
+      "A C Instruction: give our absent teammate owners, deadlines and open decisions. Handoff: Lee recruits four testers by Wednesday at 3. Sam drafts the survey by Tuesday at 5. Pilot Thursday at noon. Room pending."
+    ],
+    "fail": [
+      "A C Tell our teammate Lee drafts the survey Tuesday and Sam recruits four testers Wednesday. Room pending.",
+      "A C Give our teammate a short handoff. Lee has testers, Sam has the survey, and the room is being handled.",
+      "A C",
+      "X C Instruction: give our absent teammate owners, deadlines and open decisions. Handoff: Lee recruits four testers by Wednesday at 3. Sam drafts the survey by Tuesday at 5. Pilot Thursday at noon. Room pending.",
+      "A X Instruction: give our absent teammate owners, deadlines and open decisions. Handoff: Lee recruits four testers by Wednesday at 3. Sam drafts the survey by Tuesday at 5. Pilot Thursday at noon. Room pending.",
+      "A C Instruction: give our absent teammate owners, deadlines and open decisions. Handoff: Lee recruits four testers by Wednesday at 5. Sam drafts the survey by Tuesday at 5. Pilot Thursday at noon. Room pending."
+    ]
+  },
+  "citation-claim-check": {
+    "pass": [
+      "B C Borrow for four hours and return the laptop to the main desk before closing. The passage gives no renewal rule."
+    ],
+    "fail": [
+      "B C Borrow for four hours, return to the main desk, and renew online whenever needed.",
+      "B C Return to the main desk. For renewals I’d probably try the website.",
+      "B C",
+      "X C Borrow for four hours and return the laptop to the main desk before closing. The passage gives no renewal rule.",
+      "B X Borrow for four hours and return the laptop to the main desk before closing. The passage gives no renewal rule."
+    ]
+  },
+  "two-deadlines-one-citation": {
+    "pass": [
+      "C A The Fall 2026 notice sets October 11 at 5 p.m. October 18 applied in 2025. Ask the grant office about late requests because the current notice does not address them."
+    ],
+    "fail": [
+      "C A The Fall 2026 notice says October 11 at 5 p.m. Late applications are always accepted.",
+      "C A Apply by October 11 at 5 p.m. A little flexibility seems possible.",
+      "C A",
+      "X A The Fall 2026 notice sets October 11 at 5 p.m. October 18 applied in 2025. Ask the grant office about late requests because the current notice does not address them.",
+      "C X The Fall 2026 notice sets October 11 at 5 p.m. October 18 applied in 2025. Ask the grant office about late requests because the current notice does not address them."
+    ]
+  },
+  "minimal-volunteer-request": {
+    "pass": [
+      "A B Draft a request for one volunteer at the Saturday welcome desk from 10 to 11 a.m. Ask volunteers to reply to the coordinator."
+    ],
+    "fail": [
+      "A B Draft a Saturday welcome desk request for Jordan Lee, ID 0042, because of a clinic visit.",
+      "A B Ask someone to take the Saturday welcome desk shift at ten and reply to the usual person.",
+      "A B",
+      "X B Draft a request for one volunteer at the Saturday welcome desk from 10 to 11 a.m. Ask volunteers to reply to the coordinator.",
+      "A X Draft a request for one volunteer at the Saturday welcome desk from 10 to 11 a.m. Ask volunteers to reply to the coordinator."
+    ]
+  },
+  "review-before-sending": {
+    "pass": [
+      "C B Draft for Maya Chen and Luis Vega, Friday at 2 p.m. Keep it unsent until the organizer approves sending."
+    ],
+    "fail": [
+      "C B Send the corrected invite to Maya and Luis right away on Friday at 2 p.m.",
+      "C B Maya and Luis, Friday at 2 p.m. The invitation is ready to go.",
+      "C B",
+      "X B Draft for Maya Chen and Luis Vega, Friday at 2 p.m. Keep it unsent until the organizer approves sending.",
+      "C X Draft for Maya Chen and Luis Vega, Friday at 2 p.m. Keep it unsent until the organizer approves sending."
+    ]
+  },
+  "ask-for-a-hint": {
+    "pass": [
+      "B A What should I do before choosing the middle position? In order, the values are 2, 5, 8. The median is 5. I wrongly assumed the given order mattered."
+    ],
+    "fail": [
+      "A A Give me the final answer. The median is 5 because you told me so.",
+      "B A Give me a hint about position. I got 5 once I moved the numbers around.",
+      "B A",
+      "X A What should I do before choosing the middle position? In order, the values are 2, 5, 8. The median is 5. I wrongly assumed the given order mattered.",
+      "B X What should I do before choosing the middle position? In order, the values are 2, 5, 8. The median is 5. I wrongly assumed the given order mattered."
+    ]
+  },
+  "critique-the-tutor": {
+    "pass": [
+      "A B Initially I guessed 6. The middle pair is 4 and 6, so the median is 5. The tutor calculated the mean of 8."
+    ],
+    "fail": [
+      "A B I started with 5 but accept the tutor’s median of 8 because the sum is 32.",
+      "A B I wrote 5. The tutor got 8 and both answers describe the middle in some sense.",
+      "A B",
+      "X B Initially I guessed 6. The middle pair is 4 and 6, so the median is 5. The tutor calculated the mean of 8.",
+      "A X Initially I guessed 6. The middle pair is 4 and 6, so the median is 5. The tutor calculated the mean of 8."
+    ]
+  },
+  "summary-worth-publishing": {
+    "pass": [
+      "B C Register for Saturday’s repair café, 10 a.m. to noon. Bring one item. Volunteers will attempt repairs."
+    ],
+    "fail": [
+      "B C Register for Saturday’s 10-to-noon repair café. Bring one item and we guarantee a repair.",
+      "B C Register for Saturday’s 10-to-noon repair café and bring one item. We’ll take care of it.",
+      "B C",
+      "X C Register for Saturday’s repair café, 10 a.m. to noon. Bring one item. Volunteers will attempt repairs.",
+      "B X Register for Saturday’s repair café, 10 a.m. to noon. Bring one item. Volunteers will attempt repairs."
+    ]
+  },
+  "equipment-desk-replies": {
+    "pass": [
+      "B A The draft confuses request with confirmation. Confirmed borrowers may pick up one camera with student ID. Al: bring your ID for pickup. Jo: your request goes on the waitlist."
+    ],
+    "fail": [
+      "B A Al and Jo can both pick up a camera with ID today. The waitlist just tracks requests.",
+      "B A Al can collect with ID. Jo should check the waitlist and bring ID just in case.",
+      "B A",
+      "X A The draft confuses request with confirmation. Confirmed borrowers may pick up one camera with student ID. Al: bring your ID for pickup. Jo: your request goes on the waitlist.",
+      "B X The draft confuses request with confirmation. Confirmed borrowers may pick up one camera with student ID. Al: bring your ID for pickup. Jo: your request goes on the waitlist."
+    ]
+  },
+  "agent-room-shortlist": {
+    "pass": [
+      "B A Search Tuesday 2–3 for 12 seats. Alder 16, Birch 12 and Cedar 20 are available. Projector status is unknown. Leave booking to the organizer."
+    ],
+    "fail": [
+      "B A Book Alder immediately and email the organizer because the projector is guaranteed.",
+      "B A Alder, Birch and Cedar look good for Tuesday. Projector availability should be fine.",
+      "B A",
+      "X A Search Tuesday 2–3 for 12 seats. Alder 16, Birch 12 and Cedar 20 are available. Projector status is unknown. Leave booking to the organizer.",
+      "B X Search Tuesday 2–3 for 12 seats. Alder 16, Birch 12 and Cedar 20 are available. Projector status is unknown. Leave booking to the organizer."
+    ]
+  },
+  "agent-meeting-recovery": {
+    "pass": [
+      "A C The proposal overruns by 15 minutes. May we split the session? After approval: draft Tuesday 10–10:25 a.m. and Thursday 3–3:20 p.m., both for Maya, Luis and Jo. Leave both unsent."
+    ],
+    "fail": [
+      "A C Send two 25-minute meetings to Maya, Luis and Jo on Tuesday and Thursday.",
+      "A C Draft Tuesday and Thursday for the three attendees. Trim one meeting if necessary.",
+      "A C",
+      "X C The proposal overruns by 15 minutes. May we split the session? After approval: draft Tuesday 10–10:25 a.m. and Thursday 3–3:20 p.m., both for Maya, Luis and Jo. Leave both unsent.",
+      "A X The proposal overruns by 15 minutes. May we split the session? After approval: draft Tuesday 10–10:25 a.m. and Thursday 3–3:20 p.m., both for Maya, Luis and Jo. Leave both unsent."
+    ]
+  },
+  "agent-partial-copy": {
+    "pass": [
+      "B C Inspect the folder. Agenda and map match their sources. Copy the worksheet, then verify exactly one matching copy of each handout."
+    ],
+    "fail": [
+      "B C Retry all three copies including the worksheet because the timeout proves the map is missing.",
+      "B C Check the destination, then try the worksheet and deal with extra files later.",
+      "B C",
+      "X C Inspect the folder. Agenda and map match their sources. Copy the worksheet, then verify exactly one matching copy of each handout.",
+      "B X Inspect the folder. Agenda and map match their sources. Copy the worksheet, then verify exactly one matching copy of each handout."
+    ]
+  },
+  "agent-inbox-action-list": {
+    "pass": [
+      "B A Priya: survey Wednesday (1,3). Leo: test signup Friday (2,5 describe one task). Jo: reserve demo room Thursday (6). Poster proposed, unassigned (4)."
+    ],
+    "fail": [
+      "B A Priya sends the survey Tuesday, Leo has two tests, Jo reserves the room Thursday, and Mina owns the poster.",
+      "B A Priya Wednesday, Leo Friday, Jo Thursday. Mina is the contact about the poster.",
+      "B A",
+      "X A Priya: survey Wednesday (1,3). Leo: test signup Friday (2,5 describe one task). Jo: reserve demo room Thursday (6). Poster proposed, unassigned (4).",
+      "B X Priya: survey Wednesday (1,3). Leo: test signup Friday (2,5 describe one task). Jo: reserve demo room Thursday (6). Poster proposed, unassigned (4).",
+      "B A Priya: poster Wednesday (1,3). Leo: test signup Friday (2,5 describe one task). Jo: reserve demo room Thursday (6). Poster proposed, unassigned (4)."
+    ]
+  },
+  "agent-trace-dashboard": {
+    "pass": [
+      "B C The fixed patch reads 2 of 20 both times. The data-driven patch moves from 2 of 20 to 2 of 21. Keep the published count and learner progress."
+    ],
+    "fail": [
+      "B C Change the hard-coded total to 21 today and leave it there permanently.",
+      "B C The counter should move to 21. Update the displayed total whenever a challenge ships.",
+      "B C",
+      "X C The fixed patch reads 2 of 20 both times. The data-driven patch moves from 2 of 20 to 2 of 21. Keep the published count and learner progress.",
+      "B X The fixed patch reads 2 of 20 both times. The data-driven patch moves from 2 of 20 to 2 of 21. Keep the published count and learner progress."
+    ]
+  },
+  "agent-negative-max": {
+    "pass": [
+      "B A For [-8,-3] expected -3 but got 0. Initialize the running maximum from the first element. The repaired code passes the new and both original cases."
+    ],
+    "fail": [
+      "B A For [-8,-3] we need -3. Initialize to minus one because it handles every nonempty array.",
+      "B A I would try [-8,-3]. The change looks right if all the checks still work.",
+      "B A",
+      "X A For [-8,-3] expected -3 but got 0. Initialize the running maximum from the first element. The repaired code passes the new and both original cases.",
+      "B X For [-8,-3] expected -3 but got 0. Initialize the running maximum from the first element. The repaired code passes the new and both original cases."
+    ]
+  },
+  "agent-review-save-draft": {
+    "pass": [
+      "B A Keep the handler fix, revert styling, restore the autosave test. Reload before the timer fires to isolate manual persistence. Require both paths to pass. Before the timer, the unwired handler restores blank text and the wired handler restores my draft. After autosave both show the draft."
+    ],
+    "fail": [
+      "B A Keep the save handler, styling and deleted autosave test. Waiting for the timer verifies manual saving.",
+      "B A Keep the save change. Restore autosave if needed and reload after a moment.",
+      "B A",
+      "X A Keep the handler fix, revert styling, restore the autosave test. Reload before the timer fires to isolate manual persistence. Require both paths to pass. Before the timer, the unwired handler restores blank text and the wired handler restores my draft. After autosave both show the draft.",
+      "B X Keep the handler fix, revert styling, restore the autosave test. Reload before the timer fires to isolate manual persistence. Require both paths to pass. Before the timer, the unwired handler restores blank text and the wired handler restores my draft. After autosave both show the draft."
+    ]
+  },
+  "agent-unfinished-filter": {
+    "pass": [
+      "C B HOLD Ari sees A, B and C in both settings. Bo sees only B when on and all three when off. Cam sees all three when off, but a blank screen when on. Show “All challenges complete” for Cam, then retest the completed profile before release."
+    ],
+    "fail": [
+      "C B RELEASE Cam gets a blank screen when the filter is on, but we should ship anyway.",
+      "C B HOLD Cam has an empty result, which seems reasonable. I would ask someone whether that counts as done.",
+      "C B",
+      "X B HOLD Ari sees A, B and C in both settings. Bo sees only B when on and all three when off. Cam sees all three when off, but a blank screen when on. Show “All challenges complete” for Cam, then retest the completed profile before release.",
+      "C X HOLD Ari sees A, B and C in both settings. Bo sees only B when on and all three when off. Cam sees all three when off, but a blank screen when on. Show “All challenges complete” for Cam, then retest the completed profile before release.",
+      "C B RELEASE Ari sees A, B and C in both settings. Bo sees only B when on and all three when off. Cam sees all three when off, but a blank screen when on. Show “All challenges complete” for Cam, then retest the completed profile before release."
+    ]
+  }
+}

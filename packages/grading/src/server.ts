@@ -1,13 +1,19 @@
-import { RE2 } from 're2-wasm';
+import { compilePattern } from './pattern.js';
 import Ajv from 'ajv';
 import { parse as parseYaml } from 'yaml';
 import { instant, includes, type Check, type Result } from './instant.js';
 const ajv = new Ajv.default({ strict: false });
 export function runInstant(c: Check, prompt: string, count: number, budget: number): Result {
   if (c.type !== 'regex') return instant(c, prompt, count, budget);
-  const passed =
-    new RE2(c.config.pattern, `${c.config.flags?.replace('u', '') ?? ''}u`).test(prompt) ===
-    c.config.mustMatch;
+  const match = compilePattern(c.config).exec(prompt.replace(/\s+/gu, ' '));
+  let passed = Boolean(match) === c.config.mustMatch;
+  if (match && c.config.sum !== undefined) {
+    const values = match.slice(1).map(Number);
+    passed =
+      values.length > 0 &&
+      values.every((value) => value > 0) &&
+      values.reduce((total, value) => total + value, 0) === c.config.sum;
+  }
   return { key: c.key, passed, score: passed ? 1 : 0 };
 }
 export function outputCheck(c: Check, output: string, context: any): Result {

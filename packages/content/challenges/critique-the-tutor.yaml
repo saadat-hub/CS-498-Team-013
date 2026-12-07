@@ -1,0 +1,84 @@
+slug: critique-the-tutor
+level: iterate-and-debug
+position: 5
+published: true
+title: Can you explain it after the tutor leaves?
+brief: |-
+  Independent exercise • ai-literacy
+
+  Find the median of 2, 4, 6 and 20. For an even number of values, the median is the average of the two middle values after sorting. The mean uses all the values. Record your first answer and reasoning privately. Then open the hint for the tutor’s reply before completing the review.
+
+  Decision 1. What quantity does dividing the sum by four compute?
+  A Mean / B Median
+
+  Decision 2. Which middle values determine this median?
+  A 2 and 20 / B 4 and 6 / C 6 and 20
+
+  First work on paper before opening the hint containing the tutor reply. Submit your initial answer, final answer and reasoning.
+
+  Submission format: start with the two selected letters in order, separated by a space. Then write your response in sentences.
+hint: 'Tutor reply: “The median is 8 because the sum is 32 and there are four values.” Compare that operation with your own.'
+tags:
+  - ai-literacy
+  - independent
+token_budget: 180
+xp: 75
+difficulty: 4
+context:
+  track: ai-literacy
+run: null
+checks:
+  - key: decision-one
+    type: regex
+    label: First decision matches the evidence
+    config:
+      pattern: ^\s*A\s+
+      flags: i
+      mustMatch: true
+  - key: decision-two
+    type: regex
+    label: Second decision matches the evidence
+    config:
+      pattern: ^\s*[abc]\s+B\s+
+      flags: i
+      mustMatch: true
+  - key: response
+    type: min_length
+    label: At least eight words including both choices
+    config:
+      words: 8
+  - key: evidence
+    type: regex
+    label: Record the final median.
+    config:
+      pattern: \b5\b|\bfive\b
+      flags: i
+      mustMatch: true
+  - key: quality-5
+    type: regex
+    label: Identify both middle values
+    config:
+      pattern: 4.{1,12}6
+      flags: i
+      mustMatch: true
+  - key: quality-6
+    type: regex
+    label: Distinguish the median from the mean
+    config:
+      pattern: median.{0,12}5
+      flags: i
+      mustMatch: true
+  - key: quality-7
+    type: regex
+    label: Identify the tutor’s calculation
+    config:
+      pattern: (mean|average).{0,10}8|8.{0,15}(mean|average)
+      flags: i
+      mustMatch: true
+  - key: first-answer
+    type: regex
+    label: State your original answer
+    config:
+      pattern: (guessed|initial|first|thought|started|wrote|original).{0,25}\d
+      flags: i
+      mustMatch: true

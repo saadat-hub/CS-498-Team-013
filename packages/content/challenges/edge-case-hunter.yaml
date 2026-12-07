@@ -1,34 +1,30 @@
-{
-  'slug': 'edge-case-hunter',
-  'level': 'add-context-and-limits',
-  'position': 2,
-  'published': true,
-  'title': 'Edge-case hunter',
-  'brief': 'Ask for email validation that handles edge cases.',
-  'hint': 'Ask for email validation that handles edge cases.',
-  'tags': ['token-budget', 'must-include'],
-  'token_budget': 70,
-  'xp': 75,
-  'difficulty': 2,
-  'context': {},
-  'run': null,
-  'checks':
-    [
-      {
-        'key': 'requirement-1',
-        'type': 'must_include',
-        'label': 'Includes valid',
-        'config': { 'any': ['valid'], 'match': 'substring' },
-      },
-      {
-        'key': 'requirement-2',
-        'type': 'must_include',
-        'label': 'Includes edge case / empty / whitespace / space / missing / two @ / double',
-        'config':
-          {
-            'any': ['edge case', 'empty', 'whitespace', 'space', 'missing', 'two @', 'double'],
-            'match': 'phrase',
-          },
-      },
-    ],
-}
+slug: edge-case-hunter
+level: add-context-and-limits
+position: 2
+published: true
+title: Edge-case hunter
+brief: Ask for an email validator. Say what it should return for an empty address.
+hint: Ask for email validation that handles edge cases.
+tags:
+  - token-budget
+  - must-include
+token_budget: 70
+xp: 75
+difficulty: 2
+context: {}
+run: null
+checks:
+  - key: requirement-1
+    type: regex
+    label: Specify email validation
+    config:
+      pattern: validat.{0,20}email|email validat
+      flags: i
+      mustMatch: true
+  - key: requirement-2
+    type: regex
+    label: Define the result for an invalid input
+    config:
+      pattern: (reject|false|invalid|error).{0,26}(empty|blank|whitespace)|(blank|empty|whitespace).{0,24}(false|reject|error|invalid)
+      flags: i
+      mustMatch: true

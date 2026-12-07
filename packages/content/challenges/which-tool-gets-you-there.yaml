@@ -1,0 +1,70 @@
+slug: which-tool-gets-you-there
+level: say-what-you-want
+position: 5
+published: true
+title: Which tool gets you there?
+brief: |-
+  Guided exercise • ai-literacy
+
+  Your club ordered 18 lunches at $7.50 each. You need the total, a friendly thank-you message, and the dining hall’s closing time tonight. Choose a first tool for each job from a calculator, a chatbot with no live access, and the campus dining page. Explain how to check current hours.
+
+  Decision 1. Which pairing works for the bill and note?
+  A Calculator for the bill and chat for the note / B Chat for the bill and a calculator for the note
+
+  Decision 2. How would you establish tonight’s hours?
+  A Ask the offline chatbot / B Check the current campus dining page
+
+  Give the lunch total and explain why you chose that source for tonight’s hours.
+
+  Submission format: start with the two selected letters in order, separated by a space. Then write your response in sentences.
+hint: Separate a calculation, a writing task and a current fact.
+tags:
+  - ai-literacy
+  - guided
+token_budget: 100
+xp: 50
+difficulty: 1
+context:
+  track: ai-literacy
+run: null
+checks:
+  - key: decision-one
+    type: regex
+    label: First decision matches the evidence
+    config:
+      pattern: ^\s*A\s+
+      flags: i
+      mustMatch: true
+  - key: decision-two
+    type: regex
+    label: Second decision matches the evidence
+    config:
+      pattern: ^\s*[abc]\s+B\s+
+      flags: i
+      mustMatch: true
+  - key: response
+    type: min_length
+    label: At least eight words including both choices
+    config:
+      words: 8
+  - key: evidence
+    type: regex
+    label: Include the calculated bill.
+    config:
+      pattern: \b135([.]00)?\b
+      flags: i
+      mustMatch: true
+  - key: quality-5
+    type: regex
+    label: Explain why hours need a current source
+    config:
+      pattern: (page|site|dining).{0,55}(change|current|today|update|latest|live|tonight|fresh)|(change|current|latest|live|today|updated).{0,36}(page|site|dining)
+      flags: i
+      mustMatch: true
+  - key: quality-6
+    type: regex
+    label: Avoid relying on offline chat for hours
+    config:
+      pattern: (chatbot|offline).{0,30}(knows|always right)
+      flags: i
+      mustMatch: false

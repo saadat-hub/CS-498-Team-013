@@ -62,6 +62,60 @@ afterAll(async () => {
   await db?.close();
 });
 describe('API end to end', () => {
+  it('returns only the current learner’s two latest graded attempts for the challenge', async () => {
+    const learner = await login('comparison@example.com');
+    const path = '/api/v1/challenges/return-the-max/attempts/comparison';
+    const compare = () => req('GET', path, undefined, learner.cookie);
+    const submit = async (challengeSlug: string, prompt: string) => {
+      const response = await ctx.app.inject({
+        method: 'POST',
+        url: '/api/v1/submissions',
+        headers: { cookie: learner.cookie, 'x-csrf-token': learner.csrf },
+        payload: { challengeSlug, prompt, idempotencyKey: token() },
+      });
+      expect(response.statusCode).toBe(200);
+      return body(response);
+    };
+
+    expect((await req('GET', path, undefined, '')).statusCode).toBe(401);
+    expect(body(await compare())).toEqual({ attempts: [] });
+    await submit('return-the-max', 'Find the maximum.');
+    const previous = await submit('return-the-max', 'Find the maximum in a JavaScript array.');
+    const latest = await submit(
+      'return-the-max',
+      'Find the maximum in a JavaScript array. Return null if the array is empty.',
+    );
+    await submit('hello-function', 'Write a Python function to reverse a string.');
+    for (const status of ['queued', 'grading', 'error']) {
+      await db.query(
+        `INSERT INTO submissions (
+          user_id, challenge_id, challenge_version_id, idempotency_key, prompt,
+          prompt_sha256, token_count, token_counter, token_budget, status, created_at
+        ) SELECT user_id, challenge_id, challenge_version_id, $2, prompt,
+                 prompt_sha256, token_count, token_counter, token_budget, $3, created_at + interval '1 second'
+          FROM submissions WHERE id = $1`,
+        [latest.id, token(), status],
+      );
+    }
+    const result = await compare();
+    expect(result.statusCode).toBe(200);
+    expect(body(result).attempts.map(({ id }: { id: string }) => id)).toEqual([
+      previous.id,
+      latest.id,
+    ]);
+    expect(body(result).attempts).toMatchObject([
+      { prompt: previous.prompt, tokenCount: previous.tokenCount, modelOutput: null },
+      { prompt: latest.prompt, tokenCount: latest.tokenCount, modelOutput: null },
+    ]);
+    expect(body(result).attempts[0].checks).toContainEqual(
+      expect.objectContaining({ key: 'requirement-2', passed: false }),
+    );
+    expect(body(result).attempts[1].checks).toContainEqual(
+      expect.objectContaining({ key: 'requirement-2', passed: true }),
+    );
+    expect(body(await req('GET', path))).toEqual({ attempts: [] });
+  });
+
   it('has health, ready, request ids and public content', async () => {
     expect((await req('GET', '/readyz')).statusCode).toBe(200);
     const r = await req('GET', '/api/v1/levels');
@@ -69,7 +123,7 @@ describe('API end to end', () => {
     expect(body(r).items).toHaveLength(5);
     expect(
       body(await req('GET', '/api/v1/levels/say-what-you-want/challenges')).items,
-    ).toHaveLength(4);
+    ).toHaveLength(7);
     expect(
       body(await req('GET', '/api/v1/challenges/json-only')).checks.find(
         (x: any) => x.phase === 'model',
@@ -111,7 +165,7 @@ describe('API end to end', () => {
       instantPassed: 999,
     });
     expect(r.statusCode).toBe(200);
-    expect(body(r).instantPassed).toBe(3);
+    expect(body(r).instantPassed).toBe(5);
     expect(body(r).rev).toBe(1);
     expect(
       (await req('PUT', '/api/v1/drafts/hello-function', { prompt: 'x', rev: 0 })).statusCode,
@@ -146,7 +200,7 @@ describe('API end to end', () => {
   it('re-clears improve progress without duplicating clear XP', async () => {
     const r = await req('POST', '/api/v1/submissions', {
       challengeSlug: 'hello-function',
-      prompt: 'Python reverse function',
+      prompt: 'Write a Python function that reverses text.',
       idempotencyKey: 'second-attempt',
     });
     expect(body(r).passed).toBe(true);
@@ -187,7 +241,7 @@ describe('API end to end', () => {
     expect(body(await req('GET', '/api/v1/search?q=Python')).items.length).toBeGreaterThan(0);
     const saved = await req('POST', '/api/v1/library', {
       title: 'Reverse',
-      prompt: 'Python reverse function',
+      prompt: 'Write a Python function that reverses text.',
       submissionId: sid,
     });
     expect(saved.statusCode).toBe(200);
@@ -227,7 +281,7 @@ describe('API end to end', () => {
           headers: { cookie: a.cookie, 'x-csrf-token': a.csrf },
           payload: {
             challengeSlug: 'hello-function',
-            prompt: 'Python reverse function',
+            prompt: 'Write a Python function that reverses text.',
             idempotencyKey: 'concurrent-same-key',
           },
         }),
@@ -258,7 +312,7 @@ describe('API end to end', () => {
         headers: { cookie: a.cookie, 'x-csrf-token': a.csrf },
         payload: {
           challengeSlug: 'hello-function',
-          prompt: 'Python reverse function',
+          prompt: 'Write a Python function that reverses text.',
           idempotencyKey: key,
         },
       });

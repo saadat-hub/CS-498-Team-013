@@ -1,0 +1,105 @@
+slug: agent-unfinished-filter
+level: ship-a-full-program
+position: 9
+published: true
+title: Delegate a small feature from start to finish
+brief: |-
+  Independent exercise • coding-agents
+
+  Ask an agent to build a My unfinished challenges filter. Before it edits, write acceptance criteria for three learner profiles. After implementation, test each profile with the filter on and off. Submit your release decision with the results.
+
+  Practice data. The catalog has three challenges: A, B, and C. Ari has cleared none, Bo has cleared A and C, and Cam has cleared all three. Make your prediction first, then open Practice results under Challenge context to review the candidate.
+
+  Decision 1. With the filter enabled, what should Bo see?
+  A A and C / B All three / C B only
+
+  Decision 2. What should Cam see when disabling the filter?
+  A Clear empty state / B All three challenges
+
+  A completed profile should show “All challenges complete” when the filter is on. Write criteria before testing. Record on/off observations for all profiles and decide whether to release the supplied candidate.
+
+  Submission format: start with your two selected letters separated by a space, followed by HOLD or RELEASE. Then explain your decision using the results for all three profiles.
+hint: An empty list still needs to communicate why it is empty.
+tags:
+  - coding-agents
+  - independent
+token_budget: 220
+xp: 75
+difficulty: 5
+context:
+  track: coding-agents
+  practice_results: |-
+    Candidate results (filter off → on)
+    Ari: A, B, C → A, B, C
+    Bo: A, B, C → B
+    Cam: A, B, C → blank screen
+run: null
+checks:
+  - key: decision-one
+    type: regex
+    label: First decision matches the evidence
+    config:
+      pattern: ^\s*C\s+
+      flags: i
+      mustMatch: true
+  - key: decision-two
+    type: regex
+    label: Second decision matches the evidence
+    config:
+      pattern: ^\s*[abc]\s+B\s+
+      flags: i
+      mustMatch: true
+  - key: response
+    type: min_length
+    label: At least eight words including both choices
+    config:
+      words: 8
+  - key: evidence
+    type: regex
+    label: Report the completed profile.
+    config:
+      pattern: \bcam\b
+      flags: i
+      mustMatch: true
+  - key: release-decision
+    type: regex
+    label: Check your release decision against the completion-message requirement.
+    config:
+      pattern: ^\s*[abc]\s+[abc]\s+hold\b
+      flags: i
+      mustMatch: true
+  - key: quality-6
+    type: regex
+    label: Show Ari’s full list
+    config:
+      pattern: \bari\b.{0,24}(all three|all 3|a,? b,? (and )?c)
+      flags: i
+      mustMatch: true
+  - key: quality-7
+    type: regex
+    label: Show Bo’s filtered result
+    config:
+      pattern: \bbo\b.{0,20}\bb\b.{0,20}(on|enabled|filtered)
+      flags: i
+      mustMatch: true
+  - key: quality-8
+    type: regex
+    label: Identify Cam’s missing message
+    config:
+      pattern: cam.{0,55}(blank|empty|missing)
+      flags: i
+      mustMatch: true
+  - key: quality-9
+    type: regex
+    label: Check the disabled state
+    config:
+      pattern: \boff\b
+      flags: i
+      mustMatch: true
+  - key: quality-10
+    type: regex
+    label: Require the completion message
+    config:
+      pattern: (complete|completion message)
+      flags: i
+      mustMatch: true

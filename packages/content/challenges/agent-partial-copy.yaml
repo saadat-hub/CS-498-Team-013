@@ -1,0 +1,84 @@
+slug: agent-partial-copy
+level: iterate-and-debug
+position: 8
+published: true
+title: Recover from a partial failure
+brief: |-
+  Guided exercise • general-agents
+
+  Ask an agent to copy the agenda, map, and worksheet into a shared folder. The activity log shows that the agenda copy succeeded, the map copy timed out before confirmation, and the worksheet copy never started. Decide what to inspect and which actions to run next. Destination inspection: agenda and map both exist and match their sources. The worksheet is absent.
+
+  Decision 1. Which evidence resolves the map timeout?
+  A Timeout text alone / B Destination listing and content comparison
+
+  Decision 2. Given the verified destination, what should run now?
+  A Copy all three again / B Copy map and worksheet / C Copy worksheet only
+
+  Give the recovery sequence and the final verification you would perform.
+
+  Submission format: start with the two selected letters in order, separated by a space. Then write your response in sentences.
+hint: A timeout can occur after a copy succeeds. Inspect the destination first.
+tags:
+  - general-agents
+  - guided
+token_budget: 180
+xp: 50
+difficulty: 4
+context:
+  track: general-agents
+run: null
+checks:
+  - key: decision-one
+    type: regex
+    label: First decision matches the evidence
+    config:
+      pattern: ^\s*B\s+
+      flags: i
+      mustMatch: true
+  - key: decision-two
+    type: regex
+    label: Second decision matches the evidence
+    config:
+      pattern: ^\s*[abc]\s+C\s+
+      flags: i
+      mustMatch: true
+  - key: response
+    type: min_length
+    label: At least eight words including both choices
+    config:
+      words: 8
+  - key: evidence
+    type: regex
+    label: Identify the remaining handout.
+    config:
+      pattern: worksheet
+      flags: i
+      mustMatch: true
+  - key: quality-5
+    type: regex
+    label: Validate the existing copies
+    config:
+      pattern: agenda.{0,15}map.{0,22}(match|verified|correct)
+      flags: i
+      mustMatch: true
+  - key: quality-6
+    type: regex
+    label: Copy the missing worksheet
+    config:
+      pattern: copy.{0,15}worksheet
+      flags: i
+      mustMatch: true
+  - key: quality-7
+    type: regex
+    label: Check for duplicates
+    config:
+      pattern: (one |single |duplicate|exactly once)
+      flags: i
+      mustMatch: true
+  - key: quality-8
+    type: regex
+    label: Avoid retrying everything
+    config:
+      pattern: (retry|copy) all three
+      flags: i
+      mustMatch: false

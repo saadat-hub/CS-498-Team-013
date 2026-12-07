@@ -2,7 +2,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 import { z } from 'zod';
-import { RE2 } from 're2-wasm';
+import { compilePattern } from '../../grading/src/pattern.js';
 import Ajv from 'ajv';
 const match = z.enum(['word', 'prefix', 'substring', 'phrase']).default('word');
 const words = z.array(z.string().min(1)).min(1);
@@ -22,6 +22,7 @@ const configs: Record<string, z.ZodType> = {
     pattern: z.string().min(1).max(200),
     flags: z.enum(['i', 'u', 'iu']).default('u'),
     mustMatch: z.boolean(),
+    sum: z.number().int().positive().optional(),
   }),
   min_length: z.object({ words: z.number().int().positive() }),
   output_format: z.object({
@@ -71,7 +72,7 @@ const check = z
       ctx.addIssue({ code: 'custom', message: parsed.error.message });
       return z.NEVER;
     }
-    if (c.type === 'regex') new RE2(c.config.pattern, `${c.config.flags?.replace('u', '') ?? ''}u`);
+    if (c.type === 'regex') compilePattern(c.config);
     if (c.type === 'output_format' && c.config.schema)
       new Ajv.default({ strict: false }).compile(c.config.schema);
     return {
@@ -142,7 +143,14 @@ export async function loadContent() {
   const challenges = [];
   for (const file of files) {
     try {
-      challenges.push(challenge.parse(parse(await readFile(`${contentDir}/${file}`, 'utf8'))));
+      const data = parse(await readFile(`${contentDir}/${file}`, 'utf8'));
+      data.checks.push({
+        key: 'own-words',
+        type: 'must_exclude',
+        label: 'Use your own words instead of copying the whole task',
+        config: { any: [data.brief], match: 'substring' },
+      });
+      challenges.push(challenge.parse(data));
     } catch (e) {
       throw new Error(`${file}: ${e}`);
     }

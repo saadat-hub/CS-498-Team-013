@@ -1,0 +1,84 @@
+slug: equipment-desk-replies
+level: ship-a-full-program
+position: 6
+published: true
+title: Make the help-desk answer work for the next student
+brief: |-
+  Independent exercise • ai-literacy
+
+  The equipment desk needs a reply template. Its rules say “Students may borrow one camera. Pickup requires a confirmed reservation. Unconfirmed requests go on the waitlist. Bring a student ID to pickup.” The AI draft says “Bring your ID and pick up a camera whenever you submit a request.” Identify the failure, revise the template, and test your version on two students: Al has a confirmation, and Jo submitted a request but has no confirmation. Submit the reply each student would receive.
+
+  Decision 1. Which event authorizes pickup?
+  A Submitting a request / B Receiving confirmation
+
+  Decision 2. What happens to Jo’s unconfirmed request?
+  A Goes on the waitlist / B Goes straight to pickup
+
+  Identify the original error, write a reusable rule and give the replies for Al and Jo.
+
+  Submission format: start with the two selected letters in order, separated by a space. Then write your response in sentences.
+hint: Apply the same rule to both students and compare the outcomes.
+tags:
+  - ai-literacy
+  - independent
+token_budget: 220
+xp: 75
+difficulty: 5
+context:
+  track: ai-literacy
+run: null
+checks:
+  - key: decision-one
+    type: regex
+    label: First decision matches the evidence
+    config:
+      pattern: ^\s*B\s+
+      flags: i
+      mustMatch: true
+  - key: decision-two
+    type: regex
+    label: Second decision matches the evidence
+    config:
+      pattern: ^\s*[abc]\s+A\s+
+      flags: i
+      mustMatch: true
+  - key: response
+    type: min_length
+    label: At least eight words including both choices
+    config:
+      words: 8
+  - key: evidence
+    type: regex
+    label: Include the rule for an unconfirmed request.
+    config:
+      pattern: wait.?list
+      flags: i
+      mustMatch: true
+  - key: quality-5
+    type: regex
+    label: Explain who can collect a camera
+    config:
+      pattern: confirm.{0,40}(pick up|collect|pickup)
+      flags: i
+      mustMatch: true
+  - key: quality-6
+    type: regex
+    label: Give Jo the waitlist result
+    config:
+      pattern: jo.{0,45}waitlist
+      flags: i
+      mustMatch: true
+  - key: quality-7
+    type: regex
+    label: Tell Al to bring ID
+    config:
+      pattern: al\b.{0,25}id
+      flags: i
+      mustMatch: true
+  - key: explain-error
+    type: regex
+    label: Distinguish a request from a confirmation
+    config:
+      pattern: request.{0,32}confirm|confirm.{0,32}request
+      flags: i
+      mustMatch: true

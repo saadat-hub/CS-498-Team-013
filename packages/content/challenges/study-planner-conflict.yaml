@@ -1,0 +1,78 @@
+slug: study-planner-conflict
+level: add-context-and-limits
+position: 5
+published: true
+title: What did the study planner miss?
+brief: |-
+  Guided exercise • ai-literacy
+
+  Your quiz is Wednesday at 9 a.m. You work Tuesday from 5–9 p.m. and have one free hour Monday from 6–7 p.m. You ask AI, “Help me study.” It schedules Tuesday from 6–7 p.m. Mark the conflict and revise the request so the next plan fits.
+
+  Decision 1. Where is the scheduling error?
+  A The quiz overlaps work / B The Tuesday review overlaps work
+
+  Decision 2. Which slot can the planner use?
+  A Monday 6–7 p.m. / B Tuesday 7–8 p.m.
+
+  Write a revised planning request and a sample schedule with two activities that fill the hour. Write the start and end times and give both durations in minutes using numbers.
+
+  Submission format: start with the two selected letters in order, separated by a space. Then write your response in sentences.
+hint: Compare the proposed session with the work shift before rewriting the request.
+tags:
+  - ai-literacy
+  - guided
+token_budget: 120
+xp: 50
+difficulty: 2
+context:
+  track: ai-literacy
+run: null
+checks:
+  - key: decision-one
+    type: regex
+    label: First decision matches the evidence
+    config:
+      pattern: ^\s*B\s+
+      flags: i
+      mustMatch: true
+  - key: decision-two
+    type: regex
+    label: Second decision matches the evidence
+    config:
+      pattern: ^\s*[abc]\s+A\s+
+      flags: i
+      mustMatch: true
+  - key: response
+    type: min_length
+    label: At least eight words including both choices
+    config:
+      words: 8
+  - key: evidence
+    type: regex
+    label: Place the revised plan on the available day.
+    config:
+      pattern: monday|\bmon\b
+      flags: i
+      mustMatch: true
+  - key: quality-5
+    type: regex
+    label: Fit both activities into the available hour
+    config:
+      pattern: \b(\d{1,2})\s*min(?:ute)?s?\b[^0-9]{1,65}\b(\d{1,2})\b
+      flags: i
+      mustMatch: true
+      sum: 60
+  - key: quality-6
+    type: regex
+    label: Give the one-hour window
+    config:
+      pattern: \b6(?::00)?\s*(?:p\.?m\.?)?\s*(?:to|until|[-–—])\s*7\b
+      flags: i
+      mustMatch: true
+  - key: activities
+    type: regex
+    label: Include practice and time for review
+    config:
+      pattern: (practice|quiz|problem|exercise).{0,70}(review|correct|mistake|error)|(review|correct|mistake|error).{0,70}(practice|quiz|problem|exercise)
+      flags: i
+      mustMatch: true

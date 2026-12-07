@@ -1,0 +1,84 @@
+slug: summary-worth-publishing
+level: shape-the-output
+position: 6
+published: true
+title: Which summary would you publish?
+brief: |-
+  Guided exercise • ai-literacy
+
+  An event notice reads “Saturday repair café, 10 a.m.–noon. Bring one item. Registration required. Repairs are attempted by volunteers.” Summary A says “Drop in Saturday for guaranteed repairs.” Summary B says “Register for Saturday’s 10–noon repair café and bring one item.” Choose a starting draft, mark the errors in the other, and produce a final announcement.
+
+  Decision 1. Which draft is a better starting point?
+  A Summary A / B Summary B
+
+  Decision 2. Which pair of errors must be caught?
+  A Wrong day and wrong item limit / B Wrong time and wrong volunteers / C Promised walk-ins and guaranteed repairs
+
+  Write your final visitor announcement with the time, limit, registration and repair expectation.
+
+  Submission format: start with the two selected letters in order, separated by a space. Then write your response in sentences.
+hint: What would a visitor expect to happen if they followed the first summary?
+tags:
+  - ai-literacy
+  - guided
+token_budget: 150
+xp: 50
+difficulty: 3
+context:
+  track: ai-literacy
+run: null
+checks:
+  - key: decision-one
+    type: regex
+    label: First decision matches the evidence
+    config:
+      pattern: ^\s*B\s+
+      flags: i
+      mustMatch: true
+  - key: decision-two
+    type: regex
+    label: Second decision matches the evidence
+    config:
+      pattern: ^\s*[abc]\s+C\s+
+      flags: i
+      mustMatch: true
+  - key: response
+    type: min_length
+    label: At least eight words including both choices
+    config:
+      words: 8
+  - key: evidence
+    type: regex
+    label: Specify the attendance requirement.
+    config:
+      pattern: register|registration|sign.up
+      flags: i
+      mustMatch: true
+  - key: quality-5
+    type: regex
+    label: Give time and item limit
+    config:
+      pattern: 10.{0,32}(noon|12).{0,32}(one|1) item
+      flags: i
+      mustMatch: true
+  - key: quality-6
+    type: regex
+    label: Describe repairs as an attempt
+    config:
+      pattern: (attempt|try|cannot guarantee|no guarantee)
+      flags: i
+      mustMatch: true
+  - key: quality-7
+    type: regex
+    label: Avoid promising success
+    config:
+      pattern: (we guarantee|guaranteed repair|will fix)
+      flags: i
+      mustMatch: false
+  - key: day
+    type: regex
+    label: Give the event day
+    config:
+      pattern: saturday|\bsat\b
+      flags: i
+      mustMatch: true

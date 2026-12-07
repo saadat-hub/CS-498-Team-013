@@ -1,0 +1,99 @@
+slug: agent-review-save-draft
+level: iterate-and-debug
+position: 9
+published: true
+title: Review a fix that changes too much
+brief: |-
+  Guided exercise • coding-agents
+
+  The Save draft button appears to work, but reloading the page loses the text. The proposed patch connects the button to the save handler, changes page styling, and deletes an autosave test. Review each change and send the agent your revision request. Make your prediction first, then open Practice results under Challenge context to review the candidate.
+
+  Decision 1. Which change addresses the reported failure?
+  A New page styling / B Connecting Save draft to its handler
+
+  Decision 2. Which evidence matters for manual save?
+  A Reload before autosave and also rerun the original autosave test / B Wait for autosave and delete its test
+
+  Review each patch change, write a revision request and describe the manual and autosave evidence needed for acceptance.
+
+  Submission format: start with the two selected letters in order, separated by a space. Then write your response in sentences.
+hint: Could autosave hide a broken button in your verification?
+tags:
+  - coding-agents
+  - guided
+token_budget: 180
+xp: 50
+difficulty: 4
+context:
+  track: coding-agents
+  practice_results: |-
+    Reload immediately after Save draft
+    Original: blank editor
+    Patched: draft restored
+
+    Reload after autosave
+    Original: draft restored
+    Patched: draft restored
+run: null
+checks:
+  - key: decision-one
+    type: regex
+    label: First decision matches the evidence
+    config:
+      pattern: ^\s*B\s+
+      flags: i
+      mustMatch: true
+  - key: decision-two
+    type: regex
+    label: Second decision matches the evidence
+    config:
+      pattern: ^\s*[abc]\s+A\s+
+      flags: i
+      mustMatch: true
+  - key: response
+    type: min_length
+    label: At least eight words including both choices
+    config:
+      words: 8
+  - key: evidence
+    type: regex
+    label: Address the separate persistence path.
+    config:
+      pattern: autosave|auto.save
+      flags: i
+      mustMatch: true
+  - key: quality-5
+    type: regex
+    label: Remove unrelated style edits
+    config:
+      pattern: (revert|undo|drop|remove).{0,16}styl
+      flags: i
+      mustMatch: true
+  - key: quality-6
+    type: regex
+    label: Keep the autosave test
+    config:
+      pattern: (restore|keep|retain).{0,15}autosave
+      flags: i
+      mustMatch: true
+  - key: quality-7
+    type: regex
+    label: Test manual save before autosave
+    config:
+      pattern: before.{0,20}(timer|autosave)
+      flags: i
+      mustMatch: true
+  - key: quality-8
+    type: regex
+    label: Keep the handler repair
+    config:
+      pattern: (keep|retain|accept).{0,20}handler
+      flags: i
+      mustMatch: true
+  - key: verify-auto
+    type: regex
+    label: Check that autosave still works after the timer
+    config:
+      pattern: (after|wait|both|test|check|verify|rerun).{0,25}(autosave|timer|paths)|autosave.{0,25}(passes|works|restore|reload)
+      flags: i
+      mustMatch: true

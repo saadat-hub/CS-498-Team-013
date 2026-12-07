@@ -1331,7 +1331,7 @@ The test-only reference dashboard fixture preserves the original design example:
 Each delivery milestone requires passing checks and a reviewable result before dependent work proceeds.
 
 1. **Skeleton.** Monorepo, docker-compose, Fastify with health checks, env validation, pino, error handler, Drizzle connection, CI pipeline.
-2. **Schema + content.** All migrations from section 6; the YAML loader and validator; `content:sync`; initialize the 5 levels, 20 challenges and 6 badges. `GET /levels`, `GET /levels/:slug/challenges` and `GET /challenges/:slug` work without auth.
+2. **Schema + content.** All migrations from section 6; the YAML loader and validator; `content:sync`; initialize the 5 levels, 40 challenges and 6 badges. `GET /levels`, `GET /levels/:slug/challenges` and `GET /challenges/:slug` work without auth.
 3. **Instant grading library.** `packages/grading` instant runners + golden tests for levels 1–2. The front end imports it for live checks.
 4. **Auth.** Magic link (console in dev), GitHub OAuth, sessions, CSRF, `GET /me`, `PATCH /me`, onboarding.
 5. **Drafts + token counting.** `PUT/GET/DELETE /drafts`, `/drafts/latest`, `POST /tokens/count` with the Anthropic provider, Redis cache and estimate fallback.
@@ -1378,28 +1378,9 @@ Each delivery milestone requires passing checks and a reviewable result before d
 
 ## 23. Applied machine-learning curriculum
 
-The original ten challenge definitions remain part of the catalog. Add two applied exercises to each level at positions 3 and 4. Maintain all existing slugs, content versions, submission references and XP history. Catalog size is data-driven; the expanded release contains twenty published challenges.
+The catalog has 40 challenges across five levels. The ten ML exercises ask learners to write instructions. Five use local checks alone. Five also review the prompt against a rubric. Students can request an implementation, tests and sources without submitting code.
 
-| Level | Slug | Technical objective | Budget | XP |
-| --- | --- | --- | --- | --- |
-| 01 | numpy-feature-scaling | Implement per-feature NumPy scaling, constant-column handling and input preservation | 160 | 100 |
-| 01 | classification-metrics | Calculate precision, recall and F1 and explain an imbalanced evaluation | 180 | 100 |
-| 02 | pandas-missing-data | Apply explicit missing-feature and missing-target rules without discarding valid zeros | 220 | 125 |
-| 02 | research-sklearn-pipeline | Research and construct training-only preprocessing with scikit-learn Pipeline | 240 | 125 |
-| 03 | model-card-json | Produce a structured report faithful to supplied experiment evidence | 200 | 150 |
-| 03 | reproducible-training-cli | Deliver seeded training, model artifacts and repeatability checks | 240 | 150 |
-| 04 | debug-data-leakage | Diagnose contaminated preprocessing and design a regression test | 240 | 175 |
-| 04 | repair-failing-ml-tests | Correct metric implementation without removing or weakening assertions | 240 | 175 |
-| 05 | build-ml-inference-api | Build a validated prediction endpoint with request-level tests | 320 | 250 |
-| 05 | research-model-comparison | Select models with cross-validation and reserve the final holdout | 360 | 250 |
-
-Each applied definition includes concrete context: data, starter code, failure evidence, acceptance cases or deliverable contracts as appropriate. `context.references` identifies official technical sources. `context.submission_mode` supports code and research notes through the existing submission payload; a precise implementation prompt must explicitly request every required behavior. `context.evaluation_mode` identifies static and model review.
-
-Required evaluation criteria cover implementation correctness, verification quality and research justification. Keyword checks are preliminary feedback. Structured review must reject isolated keyword repetition, fabricated measurements and unsupported claims of test execution. Preserve supplied failing tests and evaluate a repair against their intent.
-
-Examples and acceptance artifacts live with the challenge definitions. Include at least three positive and three negative instant examples for each additional exercise, plus structured-review cases that distinguish complete requirements from superficial keyword matches. The new curriculum introduces no automatic execution of untrusted code.
-
-See [Curriculum and content authoring](docs/CONTENT.md) for the learning objectives and source references.
+See [Curriculum and content authoring](docs/CONTENT.md) for the current catalog.
 
 ## 24. Service delivery requirements
 

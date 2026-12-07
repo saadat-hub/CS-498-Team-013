@@ -1,0 +1,52 @@
+slug: explain-model
+published: true
+xp: 75
+title: Explain This Model to a Beginner
+brief: A school club is curious about a filter that learns from examples of spam. Ask AI for a short explanation for someone new to the topic. Ask for everyday words and set a limit of one to four sentences.
+hint: Name the reader, the subject and how long the explanation should be.
+tags:
+  - machine-learning
+  - prompting
+context:
+  track: machine-learning
+run: null
+checks:
+  - key: quality-1
+    type: regex
+    label: Ask for an explanation of the spam filter
+    config:
+      pattern: (explain|describe|teach).{0,65}spam|spam.{0,45}(explain|describe)
+      flags: i
+      mustMatch: true
+  - key: quality-2
+    type: regex
+    label: Name a beginner audience
+    config:
+      pattern: beginner|school|new to|child|teen|classmate|novice|year.old|kid|no experience|no background
+      flags: i
+      mustMatch: true
+  - key: quality-3
+    type: regex
+    label: Ask for simple language
+    config:
+      pattern: \b(plain|simple|everyday|no jargon|avoid jargon|without jargon|jargon.free)\b
+      flags: i
+      mustMatch: true
+  - key: quality-4
+    type: regex
+    label: Set a short sentence limit
+    config:
+      pattern: \b(one|two|three|four|[1-4]) (short |simple |plain )?sentences?\b
+      flags: i
+      mustMatch: true
+  - key: quality-5
+    type: regex
+    label: Avoid technical language
+    config:
+      pattern: (use (technical |advanced )?jargon|include jargon|for experts|use advanced terminology)
+      flags: i
+      mustMatch: false
+level: say-what-you-want
+difficulty: 1
+position: 3
+token_budget: 90

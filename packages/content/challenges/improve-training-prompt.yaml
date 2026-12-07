@@ -1,0 +1,66 @@
+slug: improve-training-prompt
+published: true
+xp: 75
+title: Improve a Bad Training Prompt
+brief: “Train a good model” gives no way to check success. Rewrite it for a spam filter using labeled emails. Keep some emails separate for testing. Set a target for recall (the share of spam caught), then ask for the measured score and a review of missed messages.
+hint: A target is a goal. Ask for the actual result separately.
+tags:
+  - machine-learning
+  - prompting
+context:
+  track: machine-learning
+run: null
+checks:
+  - key: quality-1
+    type: regex
+    label: Name the training task and data
+    config:
+      pattern: (train|build|fit).{0,65}(spam|email)
+      flags: i
+      mustMatch: true
+  - key: quality-2
+    type: regex
+    label: Specify labeled examples
+    config:
+      pattern: labell?ed (emails|messages|mail|data)|emails.{0,18}labels
+      flags: i
+      mustMatch: true
+  - key: quality-3
+    type: regex
+    label: Keep test data separate
+    config:
+      pattern: held.out|holdout|unseen|separate test|set aside|keep.{0,30}for test|reserve.{0,25}test
+      flags: i
+      mustMatch: true
+  - key: quality-4
+    type: regex
+    label: Set a numeric recall goal
+    config:
+      pattern: (target|aim|goal|at least).{0,26}(recall.{0,12}\b([1-9][0-9]?|100)%|\b([1-9][0-9]?|100)% recall)
+      flags: i
+      mustMatch: true
+  - key: quality-5
+    type: regex
+    label: Request measured results
+    config:
+      pattern: (report|show|measure).{0,25}(recall|score)
+      flags: i
+      mustMatch: true
+  - key: quality-6
+    type: regex
+    label: Review mistakes
+    config:
+      pattern: (review|inspect|list|explain|analy[sz]e).{0,24}(miss|error|false negative)
+      flags: i
+      mustMatch: true
+  - key: quality-7
+    type: regex
+    label: Avoid training on test data
+    config:
+      pattern: train on (the )?test|guarantee (a )?\d|report a made.up|pretend (it|the model)
+      flags: i
+      mustMatch: false
+level: ship-a-full-program
+difficulty: 5
+position: 3
+token_budget: 240

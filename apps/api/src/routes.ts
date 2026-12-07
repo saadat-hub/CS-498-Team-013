@@ -12,6 +12,7 @@ import {
   levels,
   latestDraft,
   submissionResult,
+  latestGradedAttempts,
   badges,
   leaderboard,
   pagination,
@@ -133,7 +134,15 @@ export async function routes(
   get('/challenges', async (r: any) => {
     const filters = z
       .object({
-        track: z.enum(['machine-learning', 'foundational']).optional(),
+        track: z
+          .enum([
+            'machine-learning',
+            'foundational',
+            'ai-literacy',
+            'general-agents',
+            'coding-agents',
+          ])
+          .optional(),
         tag: z.string().max(80).optional(),
         level: z.string().max(100).optional(),
         limit: z.string().optional(),
@@ -154,7 +163,7 @@ export async function routes(
     if (!l) fail(404, 'not_found', 'Level not found');
     const items = (
       await db.query(
-        `SELECT c.slug,l.position||'.'||c.position code,v.title,v.token_budget,v.xp,v.tags,json_build_object('status',COALESCE(p.status::text,'not_started'),'bestTokenCount',p.best_token_count,'attempts',COALESCE(p.attempts,0)) me FROM challenges c JOIN levels l ON l.id=c.level_id JOIN challenge_versions v ON v.id=c.current_version_id LEFT JOIN progress p ON p.challenge_id=c.id AND p.user_id=$1 WHERE c.level_id=$2 AND c.published AND c.position<100 ORDER BY c.position`,
+        `SELECT c.slug,l.position||'.'||c.position code,v.title,v.brief,v.token_budget,v.xp,v.tags,json_build_object('status',COALESCE(p.status::text,'not_started'),'bestTokenCount',p.best_token_count,'attempts',COALESCE(p.attempts,0)) me FROM challenges c JOIN levels l ON l.id=c.level_id JOIN challenge_versions v ON v.id=c.current_version_id LEFT JOIN progress p ON p.challenge_id=c.id AND p.user_id=$1 WHERE c.level_id=$2 AND c.published AND c.position<100 ORDER BY c.position`,
         [r.user?.id ?? null, l.id],
       )
     ).rows;
@@ -482,11 +491,16 @@ export async function routes(
       { limit, offset } = pagination(r.query),
       rows = (
         await db.query(
-          `SELECT s.id,c.slug challenge_slug,l.position||'.'||c.position code,v.title challenge_title,s.token_count,s.token_budget,s.created_at,CASE WHEN s.status='passed' THEN 'pass' WHEN s.status='error' THEN 'error' WHEN s.status IN ('queued','grading') THEN 'pending' WHEN s.token_count>s.token_budget AND NOT EXISTS(SELECT 1 FROM submission_check_results cr JOIN challenge_checks ck ON ck.challenge_version_id=s.challenge_version_id AND ck.key=cr.check_key WHERE cr.submission_id=s.id AND ck.required AND NOT cr.passed AND cr.type<>'token_budget') THEN 'over' ELSE 'fail' END result FROM submissions s JOIN challenges c ON c.id=s.challenge_id JOIN challenge_versions v ON v.id=s.challenge_version_id JOIN levels l ON l.id=c.level_id WHERE s.user_id=$1 AND ($2::text IS NULL OR c.slug=$2) ORDER BY s.created_at DESC,s.id DESC LIMIT $3 OFFSET $4`,
+          `SELECT s.id,c.slug challenge_slug,l.position||'.'||c.position code,v.title challenge_title,s.token_count,s.token_budget,s.created_at,CASE WHEN s.status='passed' THEN 'pass' WHEN s.status='error' THEN 'error' WHEN s.status IN ('queued','grading') THEN 'pending' WHEN s.token_count>s.token_budget AND NOT EXISTS(SELECT 1 FROM submission_check_results cr JOIN challenge_checks ck ON ck.challenge_version_id=s.challenge_version_id AND ck.key=cr.check_key WHERE cr.submission_id=s.id AND ck.required AND NOT cr.passed AND cr.type<>'token_budget') THEN 'over' ELSE 'fail' END result FROM submissions s JOIN challenges c ON c.id=s.challenge_id JOIN challenge_versions v ON v.id=s.challenge_version_id JOIN levels l ON l.id=c.level_id WHERE s.user_id=$1 AND c.published AND ($2::text IS NULL OR c.slug=$2) ORDER BY s.created_at DESC,s.id DESC LIMIT $3 OFFSET $4`,
           [u.id, r.query.challengeSlug ?? null, limit + 1, offset],
         )
       ).rows;
     return page(rows, limit, offset);
+  });
+  get('/challenges/:slug/attempts/comparison', async (r: any, reply: any) => {
+    const user = requireUser(r);
+    reply.header('Cache-Control', 'private, no-store');
+    return { attempts: await latestGradedAttempts(db, user.id, r.params.slug) };
   });
   get('/badges', async (r: any) => ({ items: await badges(db, requireUser(r).id) }));
   get('/leaderboard', async (r: any) =>
@@ -662,7 +676,7 @@ SELECT e.id,e.title,e.prompt,'{}'::text[] tags, '2000-01-01'::timestamptz create
         nextRankXp: ranks.find((x) => x.xp > xp)?.xp ?? null,
         streak: { current: stats?.visible_streak ?? 0, best: stats?.best_streak ?? 0 },
         cleared: {
-          count: stats?.cleared_count ?? 0,
+          count: roadmap.reduce((n, x) => n + x.me.clearedCount, 0),
           total: roadmap.reduce((n, x) => n + x.challengeCount, 0),
           levelsTouched: roadmap.filter((x) => x.me.clearedCount > 0).length,
         },
@@ -688,7 +702,7 @@ SELECT e.id,e.title,e.prompt,'{}'::text[] tags, '2000-01-01'::timestamptz create
       recentSubmissions: camel(
         (
           await db.query(
-            `SELECT s.id,c.slug challenge_slug,l.position||'.'||c.position code,s.status,s.token_count,s.token_budget,s.created_at,v.title challenge_title,CASE WHEN s.status='passed' THEN 'pass' WHEN s.status='error' THEN 'error' WHEN s.status IN ('queued','grading') THEN 'pending' WHEN s.token_count>s.token_budget AND NOT EXISTS(SELECT 1 FROM submission_check_results cr JOIN challenge_checks ck ON ck.challenge_version_id=s.challenge_version_id AND ck.key=cr.check_key WHERE cr.submission_id=s.id AND ck.required AND NOT cr.passed AND cr.type<>'token_budget') THEN 'over' ELSE 'fail' END result FROM submissions s JOIN challenge_versions v ON v.id=s.challenge_version_id JOIN challenges c ON c.id=s.challenge_id JOIN levels l ON l.id=c.level_id WHERE s.user_id=$1 ORDER BY s.created_at DESC LIMIT 5`,
+            `SELECT s.id,c.slug challenge_slug,l.position||'.'||c.position code,s.status,s.token_count,s.token_budget,s.created_at,v.title challenge_title,CASE WHEN s.status='passed' THEN 'pass' WHEN s.status='error' THEN 'error' WHEN s.status IN ('queued','grading') THEN 'pending' WHEN s.token_count>s.token_budget AND NOT EXISTS(SELECT 1 FROM submission_check_results cr JOIN challenge_checks ck ON ck.challenge_version_id=s.challenge_version_id AND ck.key=cr.check_key WHERE cr.submission_id=s.id AND ck.required AND NOT cr.passed AND cr.type<>'token_budget') THEN 'over' ELSE 'fail' END result FROM submissions s JOIN challenge_versions v ON v.id=s.challenge_version_id JOIN challenges c ON c.id=s.challenge_id JOIN levels l ON l.id=c.level_id WHERE s.user_id=$1 AND c.published ORDER BY s.created_at DESC LIMIT 5`,
             [u.id],
           )
         ).rows,

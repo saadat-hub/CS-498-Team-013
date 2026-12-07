@@ -1,0 +1,45 @@
+slug: stop-inventing-results
+published: true
+xp: 75
+title: Stop the AI from Inventing Results
+brief: A teammate trained a classifier but shared no test results. Ask AI to write a short status report using only supplied evidence. Say how to handle missing accuracy and what evidence to request next.
+hint: An unknown score should stay unknown until someone supplies test results.
+tags:
+  - machine-learning
+  - prompting
+context:
+  track: machine-learning
+run: null
+checks:
+  - key: quality-1
+    type: regex
+    label: Request a report based on supplied evidence
+    config:
+      pattern: (report|summar|update).{0,60}(supplied|provided|available|only)|(supplied|provided|available|only).{0,55}(report|summar|update)
+      flags: i
+      mustMatch: true
+  - key: quality-2
+    type: regex
+    label: Mark accuracy as unknown
+    config:
+      pattern: accuracy.{0,30}(unknown|unavailable|not measured|not reported|not provided|missing|not known)|unknown accuracy
+      flags: i
+      mustMatch: true
+  - key: quality-3
+    type: regex
+    label: Request test evidence
+    config:
+      pattern: (ask|request|obtain).{0,35}(test|evaluation)
+      flags: i
+      mustMatch: true
+  - key: quality-4
+    type: regex
+    label: Avoid fabricated scores
+    config:
+      pattern: ([0-9]+\s*(%|percent)|accuracy.{0,12}0[.]\d|assume (a )?score|make up an accuracy of|claim perfect accuracy)
+      flags: i
+      mustMatch: false
+level: shape-the-output
+difficulty: 3
+position: 3
+token_budget: 150
