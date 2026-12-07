@@ -1,6 +1,6 @@
 # Curriculum and content authoring
 
-Prompt Lab teaches clear requirements, deliberate constraints, structured outputs, debugging from evidence, and small application design. Five levels contain twenty published challenges: the ten original foundations plus ten applied machine-learning extensions.
+Prompt Lab teaches clear requirements, deliberate constraints, structured outputs, debugging from evidence, and small application design. The five levels contain 40 challenges covering foundations, machine learning, AI literacy and agents.
 
 Challenge YAML lives in `packages/content/challenges`. `levels.yaml` defines the roadmap; each other challenge file has a stable slug, level, position, brief, hint, budget, XP, context, optional model run, and check definitions. `daily-overrides.yaml` can pin daily assignments.
 
@@ -14,8 +14,8 @@ Content synchronization validates keys/configurations and inserts a new immutabl
 
 ## Evaluation policy
 
-Introductory keyword checks are intentionally simple feedback. Higher-level model/output checks evaluate the result or rubric. Applied exercises can accept implementation prompts or code with research notes, as described in their context. A strong request must state concrete behavior; code must substantiate it. Neither keyword repetition nor fabricated execution claims establish correctness. The current phase does not execute submitted or generated code. Treat model feedback as review, not a test-run certificate.
+Local checks look for decisions, evidence and constraints. They reject copied briefs and selected contradictions. Wording can affect the results. For the five advanced ML tasks, the model reviews what the student asks for. Students can request code, verification and sources in their own words.
 
-The applied topics include NumPy scaling, classification metrics, pandas missing data, scikit-learn pipelines, model cards, reproducibility, data leakage, repairing tests, inference APIs, and fair model comparison. Definitions link official documentation inside `context.references`. Keep references current during content reviews.
+The ML exercises cover audience, accuracy, library choice, missing evidence, model reports, scaling, cleaning, training goals, leakage and failing tests.
 
 Use the admin dry run to inspect grading without creating submissions or XP; provider usage still counts toward caps. Golden fixtures use scripted providers in tests and cannot establish real-model evaluation quality. Before launch, run a representative real-provider review set with both correct and misleading submissions and record false-positive/false-negative rates.

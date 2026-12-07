@@ -36,7 +36,7 @@ export async function unlocked(db: Database, c: any, user: string | null) {
 export async function levels(db: Database, user: string | null) {
   const rows = (
     await db.query(
-      `SELECT l.*,count(c.id)::int challenge_count,count(p.first_cleared_at)::int cleared_count, EXISTS(SELECT 1 FROM drafts d JOIN challenges dc ON dc.id=d.challenge_id WHERE d.user_id=$1 AND dc.level_id=l.id) has_draft FROM levels l LEFT JOIN challenges c ON c.level_id=l.id AND c.published AND c.position<100 LEFT JOIN progress p ON p.challenge_id=c.id AND p.user_id=$1 WHERE l.published GROUP BY l.id ORDER BY l.position`,
+      `SELECT l.*,count(c.id)::int challenge_count,count(p.first_cleared_at)::int cleared_count, EXISTS(SELECT 1 FROM drafts d JOIN challenges dc ON dc.id=d.challenge_id WHERE d.user_id=$1 AND dc.published AND dc.level_id=l.id) has_draft FROM levels l LEFT JOIN challenges c ON c.level_id=l.id AND c.published AND c.position<100 LEFT JOIN progress p ON p.challenge_id=c.id AND p.user_id=$1 WHERE l.published GROUP BY l.id ORDER BY l.position`,
       [user],
     )
   ).rows;
@@ -106,6 +106,24 @@ export async function submissionResult(db: Database, id: string) {
     pollUrl: `/api/v1/submissions/${id}`,
     streamUrl: `/api/v1/submissions/${id}/events`,
   };
+}
+export async function latestGradedAttempts(db: Database, userId: string, slug: string) {
+  const { rows } = await db.query(
+    `SELECT s.id, s.prompt, s.token_count AS "tokenCount", s.token_counter AS "tokenCounter",
+            s.model_output AS "modelOutput",
+            COALESCE((
+              SELECT json_agg(json_build_object(
+                'key', r.check_key, 'label', r.label, 'passed', r.passed,
+                'skipped', COALESCE(r.details->'skipped', 'false'::jsonb)
+              ) ORDER BY r.check_key)
+              FROM submission_check_results r WHERE r.submission_id = s.id
+            ), '[]'::json) AS checks
+     FROM submissions s JOIN challenges c ON c.id = s.challenge_id
+     WHERE s.user_id = $1 AND c.slug = $2 AND s.status IN ('passed', 'failed')
+     ORDER BY s.created_at DESC, s.id DESC LIMIT 2`,
+    [userId, slug],
+  );
+  return rows.reverse();
 }
 export async function badges(db: Database, user: string) {
   const rows = (

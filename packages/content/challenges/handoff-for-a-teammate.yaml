@@ -1,0 +1,91 @@
+slug: handoff-for-a-teammate
+level: shape-the-output
+position: 7
+published: true
+title: Brief a teammate who missed the meeting
+brief: |-
+  Independent exercise • ai-literacy
+
+  Raw notes read “Pilot Thursday at noon. Lee recruits four testers by Wednesday at 3. Sam drafts the survey by Tuesday at 5. Room still pending.” Write an instruction asking AI for a handoff to the absent teammate. Submit your instruction and the handoff you would send.
+
+  Decision 1. Which record matches the notes?
+  A Lee recruits four testers by Wednesday at 3 / B Lee writes the survey by Wednesday at 3
+
+  Decision 2. What should the handoff say about the room?
+  A Reserved / B Assignment canceled / C Pending
+
+  Submit an instruction for the AI and a complete handoff to the absent teammate.
+
+  Submission format: start with the two selected letters in order, separated by a space. Then write your response in sentences.
+hint: Check the owner, action and deadline together for each assignment.
+tags:
+  - ai-literacy
+  - independent
+token_budget: 150
+xp: 75
+difficulty: 3
+context:
+  track: ai-literacy
+run: null
+checks:
+  - key: decision-one
+    type: regex
+    label: First decision matches the evidence
+    config:
+      pattern: ^\s*A\s+
+      flags: i
+      mustMatch: true
+  - key: decision-two
+    type: regex
+    label: Second decision matches the evidence
+    config:
+      pattern: ^\s*[abc]\s+C\s+
+      flags: i
+      mustMatch: true
+  - key: response
+    type: min_length
+    label: At least eight words including both choices
+    config:
+      words: 8
+  - key: evidence
+    type: regex
+    label: Include the recruitment owner.
+    config:
+      pattern: \blee\b
+      flags: i
+      mustMatch: true
+  - key: quality-5
+    type: regex
+    label: Match Lee to testers and the deadline
+    config:
+      pattern: lee.{0,30}testers.{0,25}wednesday.{0,10}3
+      flags: i
+      mustMatch: true
+  - key: quality-6
+    type: regex
+    label: Match Sam to the survey deadline
+    config:
+      pattern: sam.{0,25}survey.{0,25}tuesday.{0,10}5
+      flags: i
+      mustMatch: true
+  - key: quality-7
+    type: regex
+    label: Include the pilot time
+    config:
+      pattern: thursday.{0,10}(noon|12)
+      flags: i
+      mustMatch: true
+  - key: quality-8
+    type: regex
+    label: Flag the room as unresolved
+    config:
+      pattern: room.{0,15}(pending|open|unknown|unconfirmed)
+      flags: i
+      mustMatch: true
+  - key: handoff
+    type: regex
+    label: Request a handoff for your teammate
+    config:
+      pattern: (give|brief|tell|send|write|prepare|summarize|list).{0,40}(teammate|handoff|team member)
+      flags: i
+      mustMatch: true

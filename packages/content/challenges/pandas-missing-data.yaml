@@ -1,98 +1,132 @@
-{
-  'slug': 'pandas-missing-data',
-  'level': 'add-context-and-limits',
-  'position': 3,
-  'published': true,
-  'title': 'Prepare a dataset without hiding missing values',
-  'brief': 'Write a pandas preparation function for the supplied CSV records. Convert age to numeric, distinguish missing values from valid zeros, reject rows missing the target, and return a cleaning report. Justify the missing-feature strategy and cite pandas documentation.',
-  'hint': 'Use explicit column rules. A value of 0 is not a missing value, and a missing target must not be invented.',
-  'tags': ['machine-learning', 'python', 'research', 'testing', 'token-budget'],
-  'token_budget': 220,
-  'xp': 125,
-  'difficulty': 2,
-  'context':
-    {
-      'dataset':
-        [
-          { 'age': '21', 'income': 0, 'approved': 1 },
-          { 'age': 'unknown', 'income': 42000, 'approved': 0 },
-          { 'age': '', 'income': null, 'approved': 1 },
-          { 'age': '44', 'income': 51000, 'approved': null },
-        ],
-      'deliverables': ['prepare_data.py', 'test_prepare_data.py', 'cleaning_report.json'],
-      'acceptance_tests': "def test_zero_is_preserved():\n    cleaned, report = prepare_records([{ \"age\": \"21\", \"income\": 0, \"approved\": 1 }])\n    assert cleaned.loc[0, \"income\"] == 0\n    assert report[\"dropped_target_rows\"] == 0\n",
-      'track': 'machine-learning',
-      'submission_mode': 'code-and-research-notes',
-      'learning_objectives':
-        [
-          'Uses pandas numeric coercion, preserves zero-valued features, drops missing targets, and reports row counts and missingness.',
-          'Separates feature cleaning from target handling and states how a train-fitted imputer avoids leakage when imputation learns statistics.',
-          'Includes concrete Python code, at least two tests for the given edge cases, and an explained official pandas source.',
-        ],
-      'references':
-        [
-          {
-            'title': 'Primary library documentation',
-            'url': 'https://pandas.pydata.org/docs/user_guide/missing_data.html',
-          },
-        ],
-      'evaluation_mode': 'static-and-model-review',
-      'instructions': 'Submit your implementation or an actionable implementation prompt, tests, and research notes. Reference the supplied evidence. Do not claim tests ran unless execution evidence is available.',
-    },
-  'run': null,
-  'checks':
-    [
-      {
-        'key': 'requirement-1',
-        'type': 'must_include',
-        'label': 'Addresses pandas',
-        'config': { 'any': ['pandas'], 'match': 'word' },
-      },
-      {
-        'key': 'requirement-2',
-        'type': 'must_include',
-        'label': 'Addresses missing / nan / null',
-        'config': { 'any': ['missing', 'nan', 'null'], 'match': 'word' },
-      },
-      {
-        'key': 'requirement-3',
-        'type': 'must_include',
-        'label': 'Addresses target',
-        'config': { 'any': ['target'], 'match': 'word' },
-      },
-      {
-        'key': 'requirement-4',
-        'type': 'must_include',
-        'label': 'Addresses zero / zeros / 0',
-        'config': { 'any': ['zero', 'zeros', '0'], 'match': 'word' },
-      },
-      {
-        'key': 'solution-quality',
-        'type': 'llm_judge',
-        'label': 'Meets implementation, verification and research criteria',
-        'config':
-          {
-            'rubric': 'Evaluate the learner submission as a practical machine-learning engineering solution or a precise request for one. Assess technical correctness, test coverage and research evidence against the provided context. Keyword repetition alone is insufficient. Do not treat a claimed execution as verified; judge only supplied code and reasoning. An actionable prompt must specify the concrete requirements for every criterion.',
-            'passThreshold': 1,
-            'criteria':
-              [
-                {
-                  'id': 'cleaning',
-                  'description': 'Uses pandas numeric coercion, preserves zero-valued features, drops missing targets, and reports row counts and missingness.',
-                  'weight': 1,
-                },
-                {
-                  'id': 'methodology',
-                  'description': 'Separates feature cleaning from target handling and states how a train-fitted imputer avoids leakage when imputation learns statistics.',
-                  'weight': 1,
-                },
-                {
-                  'id': 'research',
-                  'description': 'Includes concrete Python code, at least two tests for the given edge cases, and an explained official pandas source.',
-                  'weight': 1,
-                },
-              ],
-          },
-      },
-    ],
-}
+slug: pandas-missing-data
+level: iterate-and-debug
+position: 4
+published: true
+title: Prepare a dataset without hiding missing values
+brief: Write a pandas preparation function for the supplied CSV records. Convert age to numeric, distinguish missing values from valid zeros, reject rows missing the target, and return a cleaning report. Justify the missing-feature strategy and cite pandas documentation.
+hint: Use explicit column rules. A value of 0 is not a missing value, and a missing target must not be invented.
+tags:
+  - machine-learning
+  - python
+  - research
+  - testing
+  - token-budget
+token_budget: 200
+xp: 125
+difficulty: 4
+context:
+  dataset:
+    - age: '21'
+      income: 0
+      approved: 1
+    - age: unknown
+      income: 42000
+      approved: 0
+    - age: ''
+      income: null
+      approved: 1
+    - age: '44'
+      income: 51000
+      approved: null
+  deliverables:
+    - prepare_data.py
+    - test_prepare_data.py
+    - cleaning_report.json
+  acceptance_tests: |
+    def test_zero_is_preserved():
+        cleaned, report = prepare_records([{ "age": "21", "income": 0, "approved": 1 }])
+        assert cleaned.loc[0, "income"] == 0
+        assert report["dropped_target_rows"] == 0
+  track: machine-learning
+  learning_objectives:
+    - Request pandas cleaning
+    - Convert age to numbers
+    - Keep real zeros
+    - Remove rows without a target
+    - Ask for a report
+    - Ask for a verification case
+    - Request a documented source
+  references:
+    - title: Primary library documentation
+      url: https://pandas.pydata.org/docs/user_guide/missing_data.html
+  evaluation_mode: static-and-model-review
+  instructions: The target is the answer a model learns to predict. A zero is a real value. A missing entry means the value is unknown. Write a prompt asking the AI to do the work. Ask it for a test and a source. You do not need to submit code.
+run: null
+checks:
+  - key: quality-1
+    type: regex
+    label: Request pandas cleaning
+    config:
+      pattern: (clean|prepare|convert).{0,55}pandas|pandas.{0,35}(clean|prepare|convert)
+      flags: i
+      mustMatch: true
+  - key: quality-2
+    type: regex
+    label: Convert age to numbers
+    config:
+      pattern: age.{0,15}(numeric|number)
+      flags: i
+      mustMatch: true
+  - key: quality-3
+    type: regex
+    label: Keep real zeros
+    config:
+      pattern: (keep|retain|preserve).{0,20}zero
+      flags: i
+      mustMatch: true
+  - key: quality-4
+    type: regex
+    label: Remove rows without a target
+    config:
+      pattern: (drop|remove|reject).{0,35}(missing|without).{0,12}target
+      flags: i
+      mustMatch: true
+  - key: quality-5
+    type: regex
+    label: Ask for a report
+    config:
+      pattern: report.{0,22}(count|missing|row)
+      flags: i
+      mustMatch: true
+  - key: quality-6
+    type: regex
+    label: Ask for a verification case
+    config:
+      pattern: (test|assert|verify|check).{0,35}(case|column|zero|missing|result|mean|length|report|json|target|holdout|constant|input|split|precision|metric|output)
+      flags: i
+      mustMatch: true
+  - key: quality-7
+    type: regex
+    label: Request a documented source
+    config:
+      pattern: (cite|link|reference|use).{0,30}(doc|guide|source|guidance|manual)
+      flags: i
+      mustMatch: true
+  - key: solution-quality
+    type: llm_judge
+    label: Clear instructions for the AI
+    config:
+      rubric: Grade the instructions alone. Accept equivalent requests. The student need not supply code, test results, links or calculations. Reject contradictions and copied task descriptions.
+      criteria:
+        - id: request-0
+          description: Does the prompt ask for this outcome? Request pandas cleaning
+          weight: 1
+        - id: request-1
+          description: Does the prompt ask for this outcome? Convert age to numbers
+          weight: 1
+        - id: request-2
+          description: Does the prompt ask for this outcome? Keep real zeros
+          weight: 1
+        - id: request-3
+          description: Does the prompt ask for this outcome? Remove rows without a target
+          weight: 1
+        - id: request-4
+          description: Does the prompt ask for this outcome? Ask for a report
+          weight: 1
+        - id: request-5
+          description: Does the prompt ask for this outcome? Ask for a verification case
+          weight: 1
+        - id: request-6
+          description: Does the prompt ask for this outcome? Request a documented source
+          weight: 1
+      passThreshold: 1

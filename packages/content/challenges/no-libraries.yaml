@@ -1,40 +1,58 @@
-{
-  'slug': 'no-libraries',
-  'level': 'add-context-and-limits',
-  'position': 1,
-  'published': true,
-  'title': 'No libraries allowed',
-  'brief': 'Ask for a Python task list with add, list and delete commands using only the standard library.',
-  'hint': 'Ask for a Python task list with add, list and delete commands using only the standard library.',
-  'tags': ['token-budget', 'must-include'],
-  'token_budget': 60,
-  'xp': 75,
-  'difficulty': 2,
-  'context': {},
-  'run': null,
-  'checks':
-    [
-      {
-        'key': 'requirement-1',
-        'type': 'must_include',
-        'label': 'Includes python',
-        'config': { 'any': ['python'], 'match': 'word' },
-      },
-      {
-        'key': 'requirement-2',
-        'type': 'must_include',
-        'label': 'Includes standard library / stdlib / no external / no third-party / no libraries',
-        'config':
-          {
-            'any': ['standard library', 'stdlib', 'no external', 'no third-party', 'no libraries'],
-            'match': 'phrase',
-          },
-      },
-      {
-        'key': 'requirement-3',
-        'type': 'must_include',
-        'label': 'Includes add / list / delete / remove / complete',
-        'config': { 'any': ['add', 'list', 'delete', 'remove', 'complete'], 'match': 'word' },
-      },
-    ],
-}
+slug: no-libraries
+level: add-context-and-limits
+position: 1
+published: true
+title: No libraries allowed
+brief: Ask for a Python task list with add, list and delete commands using only the standard library.
+hint: Ask for a Python task list with add, list and delete commands using only the standard library.
+tags:
+  - token-budget
+  - must-include
+token_budget: 70
+xp: 75
+difficulty: 2
+context: {}
+run: null
+checks:
+  - key: requirement-1
+    type: regex
+    label: Request a Python task list
+    config:
+      pattern: (build|create|write|make).{0,30}python.{0,25}(task|todo)
+      flags: i
+      mustMatch: true
+  - key: requirement-2
+    type: regex
+    label: Restrict dependencies
+    config:
+      pattern: standard library|stdlib|no external
+      flags: i
+      mustMatch: true
+  - key: requirement-3
+    type: regex
+    label: Support adding tasks
+    config:
+      pattern: \b(add|create tasks)\b
+      flags: i
+      mustMatch: true
+  - key: requirement-4
+    type: regex
+    label: Show tasks
+    config:
+      pattern: (add|delete|remove).{0,24}\blist\b|\blist\b.{0,12}(and |, )?(add|delete|remove)|show (all )?tasks
+      flags: i
+      mustMatch: true
+  - key: requirement-5
+    type: regex
+    label: Remove tasks
+    config:
+      pattern: delete|remove
+      flags: i
+      mustMatch: true
+  - key: requirement-6
+    type: regex
+    label: Avoid third-party packages
+    config:
+      pattern: (install (a |the )?(package|pandas|requests)|import requests|use pandas|use react|include third.party)
+      flags: i
+      mustMatch: false

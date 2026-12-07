@@ -1,30 +1,37 @@
-{
-  'slug': 'hello-function',
-  'level': 'say-what-you-want',
-  'position': 1,
-  'published': true,
-  'title': 'Hello, function',
-  'brief': 'Get the AI to write a Python function that reverses a string.',
-  'hint': 'Get the AI to write a Python function that reverses a string.',
-  'tags': ['token-budget', 'must-include'],
-  'token_budget': 25,
-  'xp': 50,
-  'difficulty': 1,
-  'context': {},
-  'run': null,
-  'checks':
-    [
-      {
-        'key': 'requirement-1',
-        'type': 'must_include',
-        'label': 'Includes python',
-        'config': { 'any': ['python'], 'match': 'word' },
-      },
-      {
-        'key': 'requirement-2',
-        'type': 'must_include',
-        'label': 'Includes revers',
-        'config': { 'any': ['revers'], 'match': 'substring' },
-      },
-    ],
-}
+slug: hello-function
+level: say-what-you-want
+position: 1
+published: true
+title: Hello, function
+brief: Get the AI to write a Python function that reverses a string.
+hint: Name the language, what goes in, and what the function should return.
+tags:
+  - token-budget
+  - must-include
+token_budget: 25
+xp: 50
+difficulty: 1
+context: {}
+run: null
+checks:
+  - key: requirement-1
+    type: regex
+    label: Ask for a Python function
+    config:
+      pattern: (write|create|make|implement|define|build|give|show|provide).{0,32}(python.{0,22}function|function.{0,35}python)|in python.{0,20}(write|make|create|define|implement).{0,15}function
+      flags: i
+      mustMatch: true
+  - key: requirement-2
+    type: regex
+    label: Specify string reversal
+    config:
+      pattern: revers.{0,20}(string|text)|(string|text).{0,20}(revers|backward)
+      flags: i
+      mustMatch: true
+  - key: consistent
+    type: regex
+    label: Keep the requested language and operation
+    config:
+      pattern: (do not|don.t|never|avoid) (use |using )?(python|revers)|instead (of python|of reversing)|use javascript
+      flags: i
+      mustMatch: false

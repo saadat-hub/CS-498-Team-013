@@ -23,7 +23,7 @@ export const Context = createContext<{
 export function useApp() {
   return useContext(Context);
 }
-export function useData<T = any>(path: string | null) {
+export function useData<T = any>(path: string | null, refreshKey?: string) {
   const [data, setData] = useState<T | null>(null),
     [error, setError] = useState(''),
     [loading, setLoading] = useState(!!path),
@@ -50,7 +50,7 @@ export function useData<T = any>(path: string | null) {
     return () => {
       active = false;
     };
-  }, [path, revision]);
+  }, [path, revision, refreshKey]);
   return { data, error, loading, refresh: () => setRevision((n) => n + 1) };
 }
 export function Loading() {

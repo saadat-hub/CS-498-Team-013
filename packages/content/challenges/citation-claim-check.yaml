@@ -1,0 +1,77 @@
+slug: citation-claim-check
+level: shape-the-output
+position: 5
+published: true
+title: Does the citation support the claim?
+brief: |-
+  Guided exercise • ai-literacy
+
+  In retrieval-augmented generation (RAG), an app retrieves passages and gives them to a model as context for its answer. Here it retrieves a library guide: “Laptops may be borrowed for four hours. Return them to the main desk before closing.” An AI answer cites the guide for three claims: loans last four hours, returns go to the book drop, and renewals are available online. Label each claim supported, contradicted, or unanswered.
+
+  Decision 1. How do the four-hour and book-drop claims compare with the text, respectively?
+  A Supported and unanswered / B Supported and contradicted / C Both supported
+
+  Decision 2. What does the passage establish about online renewals?
+  A Available / B Forbidden / C Unanswered
+
+  Rewrite the reply using only verified details and identify the missing information.
+
+  Submission format: start with the two selected letters in order, separated by a space. Then write your response in sentences.
+hint: Find the exact words that would support each part of the answer.
+tags:
+  - ai-literacy
+  - guided
+token_budget: 150
+xp: 50
+difficulty: 3
+context:
+  track: ai-literacy
+run: null
+checks:
+  - key: decision-one
+    type: regex
+    label: First decision matches the evidence
+    config:
+      pattern: ^\s*B\s+
+      flags: i
+      mustMatch: true
+  - key: decision-two
+    type: regex
+    label: Second decision matches the evidence
+    config:
+      pattern: ^\s*[abc]\s+C\s+
+      flags: i
+      mustMatch: true
+  - key: response
+    type: min_length
+    label: At least eight words including both choices
+    config:
+      words: 8
+  - key: evidence
+    type: regex
+    label: Identify the stated return location.
+    config:
+      pattern: main desk
+      flags: i
+      mustMatch: true
+  - key: quality-5
+    type: regex
+    label: Give the loan length
+    config:
+      pattern: (four|4) hours
+      flags: i
+      mustMatch: true
+  - key: quality-6
+    type: regex
+    label: State that renewal is unknown
+    config:
+      pattern: (no |unknown|silent|unclear|does not|doesn.t).{0,25}renew|renew.{0,25}(unknown|unspecified|unclear)
+      flags: i
+      mustMatch: true
+  - key: quality-7
+    type: regex
+    label: Avoid inventing online renewal
+    config:
+      pattern: renew online
+      flags: i
+      mustMatch: false

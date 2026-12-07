@@ -18,6 +18,15 @@ beforeAll(async () => {
   await seedBase(db);
   user = await newUser(db, 'ml-review@example.com', 'ML Reviewer');
   const provider = new FakeProvider();
+  provider.complete = async ({ messages }) => {
+    const prompt = messages.at(-1)!.content;
+    const text = prompt.includes('JSON')
+      ? '{"name":"Alex"}'
+      : prompt.includes('HTML')
+        ? '```html\n<html></html>\n```'
+        : messages.at(-2)!.content.replace(/\bvar\b/g, 'let');
+    return { text, inputTokens: 10, outputTokens: 20, model: 'test', stopReason: 'end_turn' };
+  };
   provider.judge = async (args: any) => {
     const part = args.system.split('Criteria: ')[1].split('\nContext: ')[0];
     const criteria = JSON.parse(part).map((c: any, i: number) => ({
@@ -48,7 +57,19 @@ afterAll(async () => {
 });
 it('preserves the foundational catalog and exposes ten ML exercises without private criteria', async () => {
   const all = await ctx.app.inject({ method: 'GET', url: '/api/v1/challenges?limit=100' });
-  expect(all.json().items).toHaveLength(20);
+  expect(all.json().items).toHaveLength(40);
+  for (const [track, count] of Object.entries({
+    'ai-literacy': 12,
+    'general-agents': 4,
+    'coding-agents': 4,
+  })) {
+    const result = await ctx.app.inject({
+      method: 'GET',
+      url: '/api/v1/challenges?track=' + track,
+    });
+    expect(result.json().items).toHaveLength(count);
+    for (const item of result.json().items) expect(item.tags).toContain(track);
+  }
   const foundational = await ctx.app.inject({
     method: 'GET',
     url: '/api/v1/challenges?track=foundational',
@@ -64,6 +85,7 @@ it('preserves the foundational catalog and exposes ten ML exercises without priv
       method: 'GET',
       url: `/api/v1/challenges/${challenge.slug}`,
     });
+    if (!result.json().checks.some((k: any) => k.type === 'llm_judge')) continue;
     expect(result.json().context.references.length).toBeGreaterThan(0);
     expect(result.json().context.evaluation_mode).toBe('static-and-model-review');
     expect(result.json().checks.find((c: any) => c.type === 'llm_judge').config).toBeNull();
@@ -82,8 +104,13 @@ it('requires every structured criterion rather than accepting keyword-only passe
     failVerification = false;
     const good = await ctx.grading.dryRun(loaded, examples[c.slug].pass[0], user.id);
     expect(good.passed, c.slug).toBe(true);
+    if (!loaded.checks.some((k: any) => k.type === 'llm_judge')) continue;
     failVerification = true;
-    const incomplete = await ctx.grading.dryRun(loaded, examples[c.slug].pass[1], user.id);
+    const incomplete = await ctx.grading.dryRun(
+      loaded,
+      'Review carefully. ' + examples[c.slug].pass[1],
+      user.id,
+    );
     expect(incomplete.passed, c.slug).toBe(false);
   }
   expect(
@@ -93,6 +120,24 @@ it('requires every structured criterion rather than accepting keyword-only passe
     (await one(db, 'SELECT total_xp FROM user_stats WHERE user_id=$1', [user.id])).total_xp,
   ).toBe(0);
 });
+it('runs every catalog answer through the grading service with scripted model responses', async () => {
+  failVerification = false;
+  for (const file of ['foundations', 'machine-learning', 'ai-practice']) {
+    const examples: Record<string, { pass: string[]; fail: string[] }> = JSON.parse(
+      await readFile(
+        new URL('../packages/content/challenges/__golden__/' + file + '.json', import.meta.url),
+        'utf8',
+      ),
+    );
+    for (const [slug, fixture] of Object.entries(examples)) {
+      const challenge = await getChallenge(db, slug);
+      for (const answer of fixture.pass)
+        expect((await ctx.grading.dryRun(challenge, answer, user.id)).passed, slug).toBe(true);
+      for (const answer of [...fixture.fail, challenge.brief])
+        expect((await ctx.grading.dryRun(challenge, answer, user.id)).passed, slug).toBe(false);
+    }
+  }
+}, 30000);
 it('rolls usage up idempotently and reconciles ledger totals', async () => {
   const first = await rollupUsage(db, ctx.config),
     second = await rollupUsage(db, ctx.config);

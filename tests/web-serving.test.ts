@@ -32,7 +32,7 @@ it.skipIf(!existsSync(new URL('../dist/web/index.html', import.meta.url)))(
       expect(missing.statusCode).toBe(404);
       expect(missing.json().error.code).toBe('not_found');
       const meta = (await ctx.app.inject({ method: 'GET', url: '/api/v1/config' })).json();
-      expect(meta.catalog).toEqual({ challenges: 20, levels: 5 });
+      expect(meta.catalog).toEqual({ challenges: 40, levels: 5 });
       expect((await ctx.app.inject({ method: 'GET', url: '/readyz' })).statusCode).toBe(200);
     } finally {
       await ctx.app.close();

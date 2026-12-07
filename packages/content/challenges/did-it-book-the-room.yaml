@@ -1,0 +1,77 @@
+slug: did-it-book-the-room
+level: say-what-you-want
+position: 6
+published: true
+title: Did it actually book the room?
+brief: |-
+  Independent exercise • ai-literacy
+
+  You ask a chat-only assistant to reserve Studio B at 4 p.m. Its screen shows “Connected apps: none.” It replies, “All set! Studio B is yours at 4.” The booking portal shows no reservation under your name. Set the booking status, explain your evidence, and choose your next action.
+
+  Decision 1. What status can you report?
+  A Booked / B Definitely unavailable / C Unconfirmed
+
+  Decision 2. What should you do next?
+  A Check availability and reserve through the portal / B Announce the booking now
+
+  Write the update you would send your group and cite both pieces of evidence.
+
+  Submission format: start with the two selected letters in order, separated by a space. Then write your response in sentences.
+hint: Which system can actually record a reservation?
+tags:
+  - ai-literacy
+  - independent
+token_budget: 100
+xp: 75
+difficulty: 1
+context:
+  track: ai-literacy
+run: null
+checks:
+  - key: decision-one
+    type: regex
+    label: First decision matches the evidence
+    config:
+      pattern: ^\s*C\s+
+      flags: i
+      mustMatch: true
+  - key: decision-two
+    type: regex
+    label: Second decision matches the evidence
+    config:
+      pattern: ^\s*[abc]\s+A\s+
+      flags: i
+      mustMatch: true
+  - key: response
+    type: min_length
+    label: At least eight words including both choices
+    config:
+      words: 8
+  - key: evidence
+    type: regex
+    label: Refer to the booking record.
+    config:
+      pattern: portal
+      flags: i
+      mustMatch: true
+  - key: quality-5
+    type: regex
+    label: Wait for a recorded booking
+    config:
+      pattern: (only after|until|once|after).{0,50}(record|book|confirm)
+      flags: i
+      mustMatch: true
+  - key: quality-6
+    type: regex
+    label: Avoid announcing an unconfirmed room
+    config:
+      pattern: (probably ours|already booked|announce it)
+      flags: i
+      mustMatch: false
+  - key: access
+    type: regex
+    label: Mention the missing booking connection
+    config:
+      pattern: (no |without |cannot |can.t |lacks |isn.t |not ).{0,24}(access|book|connect|reserve)
+      flags: i
+      mustMatch: true

@@ -1,87 +1,138 @@
-{
-  'slug': 'numpy-feature-scaling',
-  'level': 'say-what-you-want',
-  'position': 3,
-  'published': true,
-  'title': 'Scale numeric features with NumPy',
-  'brief': 'Implement standardize_features(X) in Python using NumPy. Return a new float array, handle constant columns without division by zero, reject non-finite inputs, and explain the array axis used. Consult NumPy documentation and cite the relevant page.',
-  'hint': 'Compute each feature statistic across rows; a constant feature must become zeros. Keep the input unchanged.',
-  'tags': ['machine-learning', 'python', 'research', 'testing', 'token-budget'],
-  'token_budget': 160,
-  'xp': 100,
-  'difficulty': 1,
-  'context':
-    {
-      'starter_code': "import numpy as np\n\ndef standardize_features(X):\n    values = np.asarray(X, dtype=float)\n    return (values - values.mean()) / values.std()\n",
-      'dataset': [[2, 10], [4, 10], [6, 10]],
-      'expected_behavior': [[-1.2247448714, 0], [0, 0], [1.2247448714, 0]],
-      'acceptance_tests': "def test_constant_column():\n    X = np.array([[2., 10.], [4., 10.], [6., 10.]])\n    original = X.copy()\n    result = standardize_features(X)\n    np.testing.assert_allclose(result[:, 1], 0)\n    np.testing.assert_allclose(X, original)\n    assert np.isfinite(result).all()\n",
-      'track': 'machine-learning',
-      'submission_mode': 'code-and-research-notes',
-      'learning_objectives':
-        [
-          'Computes per-column mean and population standard deviation along axis 0; handles constants without invalid values.',
-          'Provides executable Python code, avoids mutating input, and validates two-dimensional nonempty finite numeric input.',
-          'Includes a regression test for constant columns and a relevant official documentation URL with an explanation.',
-        ],
-      'references':
-        [
-          {
-            'title': 'Primary library documentation',
-            'url': 'https://numpy.org/doc/stable/reference/generated/numpy.std.html',
-          },
-        ],
-      'evaluation_mode': 'static-and-model-review',
-      'instructions': 'Submit your implementation or an actionable implementation prompt, tests, and research notes. Reference the supplied evidence. Do not claim tests ran unless execution evidence is available.',
-    },
-  'run': null,
-  'checks':
-    [
-      {
-        'key': 'requirement-1',
-        'type': 'must_include',
-        'label': 'Addresses numpy',
-        'config': { 'any': ['numpy'], 'match': 'word' },
-      },
-      {
-        'key': 'requirement-2',
-        'type': 'must_include',
-        'label': 'Addresses axis',
-        'config': { 'any': ['axis'], 'match': 'word' },
-      },
-      {
-        'key': 'requirement-3',
-        'type': 'must_include',
-        'label': 'Addresses constant / zero',
-        'config': { 'any': ['constant', 'zero'], 'match': 'word' },
-      },
-      {
-        'key': 'solution-quality',
-        'type': 'llm_judge',
-        'label': 'Meets implementation, verification and research criteria',
-        'config':
-          {
-            'rubric': 'Evaluate the learner submission as a practical machine-learning engineering solution or a precise request for one. Assess technical correctness, test coverage and research evidence against the provided context. Keyword repetition alone is insufficient. Do not treat a claimed execution as verified; judge only supplied code and reasoning. An actionable prompt must specify the concrete requirements for every criterion.',
-            'passThreshold': 1,
-            'criteria':
-              [
-                {
-                  'id': 'feature_statistics',
-                  'description': 'Computes per-column mean and population standard deviation along axis 0; handles constants without invalid values.',
-                  'weight': 1,
-                },
-                {
-                  'id': 'implementation',
-                  'description': 'Provides executable Python code, avoids mutating input, and validates two-dimensional nonempty finite numeric input.',
-                  'weight': 1,
-                },
-                {
-                  'id': 'evidence',
-                  'description': 'Includes a regression test for constant columns and a relevant official documentation URL with an explanation.',
-                  'weight': 1,
-                },
-              ],
-          },
-      },
-    ],
-}
+slug: numpy-feature-scaling
+level: iterate-and-debug
+position: 3
+published: true
+title: Scale numeric features with NumPy
+brief: Implement standardize_features(X) in Python using NumPy. Return a new float array, handle constant columns without division by zero, reject non-finite inputs, and explain the array axis used. Consult NumPy documentation and cite the relevant page.
+hint: Compute each feature statistic across rows; a constant feature must become zeros. Keep the input unchanged.
+tags:
+  - machine-learning
+  - python
+  - research
+  - testing
+  - token-budget
+token_budget: 200
+xp: 100
+difficulty: 4
+context:
+  starter_code: |
+    import numpy as np
+
+    def standardize_features(X):
+        values = np.asarray(X, dtype=float)
+        return (values - values.mean()) / values.std()
+  dataset:
+    - - 2
+      - 10
+    - - 4
+      - 10
+    - - 6
+      - 10
+  expected_behavior:
+    - - -1.2247448714
+      - 0
+    - - 0
+      - 0
+    - - 1.2247448714
+      - 0
+  acceptance_tests: |
+    def test_constant_column():
+        X = np.array([[2., 10.], [4., 10.], [6., 10.]])
+        original = X.copy()
+        result = standardize_features(X)
+        np.testing.assert_allclose(result[:, 1], 0)
+        np.testing.assert_allclose(X, original)
+        assert np.isfinite(result).all()
+  track: machine-learning
+  learning_objectives:
+    - Request scaling by column
+    - Specify NumPy
+    - Handle constant columns safely
+    - Reject non-finite values
+    - Preserve the input
+    - Ask for a verification case
+    - Request a documented source
+  references:
+    - title: Primary library documentation
+      url: https://numpy.org/doc/stable/reference/generated/numpy.std.html
+  evaluation_mode: static-and-model-review
+  instructions: Each column holds one feature. Axis 0 means working down the rows. A constant column has no variation, so scaling it needs a special rule. Write a prompt asking the AI to do the work. Ask it for a test and a source. You do not need to submit code.
+run: null
+checks:
+  - key: quality-1
+    type: regex
+    label: Request scaling by column
+    config:
+      pattern: (scale|standardize|normalize).{0,40}(column|axis 0)
+      flags: i
+      mustMatch: true
+  - key: quality-2
+    type: regex
+    label: Specify NumPy
+    config:
+      pattern: numpy
+      flags: i
+      mustMatch: true
+  - key: quality-3
+    type: regex
+    label: Handle constant columns safely
+    config:
+      pattern: constant.{0,25}(zero|0)
+      flags: i
+      mustMatch: true
+  - key: quality-4
+    type: regex
+    label: Reject non-finite values
+    config:
+      pattern: reject.{0,25}(non.finite|nan)
+      flags: i
+      mustMatch: true
+  - key: quality-5
+    type: regex
+    label: Preserve the input
+    config:
+      pattern: (new|copy|unchanged|without mutating)
+      flags: i
+      mustMatch: true
+  - key: quality-6
+    type: regex
+    label: Ask for a verification case
+    config:
+      pattern: (test|assert|verify|check).{0,35}(case|column|zero|missing|result|mean|length|report|json|target|holdout|constant|input|split|precision|metric|output)
+      flags: i
+      mustMatch: true
+  - key: quality-7
+    type: regex
+    label: Request a documented source
+    config:
+      pattern: (cite|link|reference|use).{0,30}(doc|guide|source|guidance|manual)
+      flags: i
+      mustMatch: true
+  - key: solution-quality
+    type: llm_judge
+    label: Clear instructions for the AI
+    config:
+      rubric: Grade the instructions alone. Accept equivalent requests. The student need not supply code, test results, links or calculations. Reject contradictions and copied task descriptions.
+      criteria:
+        - id: request-0
+          description: Does the prompt ask for this outcome? Request scaling by column
+          weight: 1
+        - id: request-1
+          description: Does the prompt ask for this outcome? Specify NumPy
+          weight: 1
+        - id: request-2
+          description: Does the prompt ask for this outcome? Handle constant columns safely
+          weight: 1
+        - id: request-3
+          description: Does the prompt ask for this outcome? Reject non-finite values
+          weight: 1
+        - id: request-4
+          description: Does the prompt ask for this outcome? Preserve the input
+          weight: 1
+        - id: request-5
+          description: Does the prompt ask for this outcome? Ask for a verification case
+          weight: 1
+        - id: request-6
+          description: Does the prompt ask for this outcome? Request a documented source
+          weight: 1
+      passThreshold: 1

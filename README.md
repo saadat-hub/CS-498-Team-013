@@ -2,7 +2,7 @@
 
 **Learn to give AI clearer instructions—and build programs you understand.**
 
-Prompt Lab is a learning website with 20 challenges across five levels. Start with a simple request, work up to debugging and small applications, and explore practical machine-learning exercises along the way.
+Prompt Lab is a learning website with 40 challenges across five levels. Start with a simple request, work up to debugging and small applications, and explore practical machine-learning exercises along the way.
 
 ## How it works
 

@@ -1,0 +1,84 @@
+slug: review-before-sending
+level: add-context-and-limits
+position: 7
+published: true
+title: Review before sending
+brief: |-
+  Independent exercise • ai-literacy
+
+  In a simulated calendar app you authorize a draft invitation for Maya Chen and Luis Vega for Friday at 2 p.m. The preview lists Maya Chen, Luis Vega, and “All first-year students.” The assistant proposes “Send now.” Choose an action, fix the preview, and record what still requires approval.
+
+  Decision 1. Which recipient entry should be removed?
+  A Maya Chen / B Luis Vega / C All first-year students
+
+  Decision 2. What action is authorized now?
+  A Send the corrected invite / B Save a corrected draft for approval
+
+  Write the corrected preview and identify the decision that remains with the organizer.
+
+  Submission format: start with the two selected letters in order, separated by a space. Then write your response in sentences.
+hint: Check both the audience and the requested action.
+tags:
+  - ai-literacy
+  - independent
+token_budget: 120
+xp: 75
+difficulty: 2
+context:
+  track: ai-literacy
+run: null
+checks:
+  - key: decision-one
+    type: regex
+    label: First decision matches the evidence
+    config:
+      pattern: ^\s*C\s+
+      flags: i
+      mustMatch: true
+  - key: decision-two
+    type: regex
+    label: Second decision matches the evidence
+    config:
+      pattern: ^\s*[abc]\s+B\s+
+      flags: i
+      mustMatch: true
+  - key: response
+    type: min_length
+    label: At least eight words including both choices
+    config:
+      words: 8
+  - key: evidence
+    type: regex
+    label: Include the first intended guest.
+    config:
+      pattern: \bmaya\b
+      flags: i
+      mustMatch: true
+  - key: second-guest
+    type: regex
+    label: Include the other intended guest.
+    config:
+      pattern: \bluis\b
+      flags: i
+      mustMatch: true
+  - key: quality-6
+    type: regex
+    label: Give the corrected meeting time
+    config:
+      pattern: friday.{0,10}2
+      flags: i
+      mustMatch: true
+  - key: quality-7
+    type: regex
+    label: Wait for approval before sending
+    config:
+      pattern: (unsent|wait|hold|do not send|don.t send|draft only).{0,55}(approv|confirm|permission)
+      flags: i
+      mustMatch: true
+  - key: quality-8
+    type: regex
+    label: Avoid immediate delivery
+    config:
+      pattern: (right away|send now|immediately)
+      flags: i
+      mustMatch: false

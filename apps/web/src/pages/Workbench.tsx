@@ -26,6 +26,8 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { estimate, instant } from '../../../../packages/grading/src/instant';
 import { api, ApiError, type Challenge, type Grade, mutate } from '../api';
 import { Badge, ErrorBox, Loading, useApp, useData } from '../ui';
+import { challengeCategory } from '../challenge-category';
+import CompareAttempts from './CompareAttempts';
 export default function Workbench() {
   const { slug = '' } = useParams(),
     { user, config, notify } = useApp(),
@@ -46,6 +48,7 @@ export default function Workbench() {
     [gradeError, setGradeError] = useState(''),
     [exact, setExact] = useState<{ text: string; count: number; counter: string } | null>(null),
     [counting, setCounting] = useState(false);
+  const [lastGradedId, setLastGradedId] = useState<string>();
   const rev = useRef(0),
     lastSaved = useRef(''),
     saveQueue = useRef(Promise.resolve()),
@@ -112,6 +115,9 @@ export default function Workbench() {
         .catch((e) => setGradeError(e.message));
   }, [params]);
   useEffect(() => {
+    if (grade?.status === 'passed' || grade?.status === 'failed') setLastGradedId(grade.id);
+  }, [grade?.id, grade?.status]);
+  useEffect(() => {
     if (!grade || !['queued', 'grading'].includes(grade.status)) return;
     let active = true,
       timer: ReturnType<typeof setTimeout>;
@@ -162,17 +168,13 @@ export default function Workbench() {
   };
   if (loading) return <Loading />;
   if (error || !c) return <ErrorBox message={error || 'Challenge not found'} retry={refresh} />;
+  const { group, badge } = challengeCategory(c.tags);
+  const decisionExercise = group !== 'Original challenges';
   const tokenCount = exact?.text === prompt ? exact.count : estimate(prompt),
     isExact = exact?.text === prompt && exact.counter.startsWith('anthropic:');
   const live = c.checks
-    .filter((k) => k.phase === 'instant')
-    .map((k) => {
-      try {
-        return { ...k, ...instant({ ...k, weight: 1 }, prompt, tokenCount, c.tokenBudget) };
-      } catch {
-        return { ...k, passed: false, serverOnly: true };
-      }
-    });
+    .filter((k) => k.phase === 'instant' && k.type !== 'regex')
+    .map((k) => ({ ...k, ...instant({ ...k, weight: 1 }, prompt, tokenCount, c.tokenBudget) }));
   const waiting = busy || (!!grade && ['queued', 'grading'].includes(grade.status)),
     needsAi = c.checks.some((k) => k.phase === 'model') && !config.aiEnabled;
   return (
@@ -188,9 +190,7 @@ export default function Workbench() {
           </div>
           <h1>{c.title}</h1>
           <div className="challenge-badges">
-            <Badge>
-              {c.tags.includes('machine-learning') ? 'Machine learning' : 'Foundations'}
-            </Badge>
+            <Badge>{badge}</Badge>
             <span>
               <Zap size={14} />
               {c.xp} XP
@@ -218,7 +218,9 @@ export default function Workbench() {
               <Target size={15} /> THE CHALLENGE
             </div>
             <h2>Make your intent clear.</h2>
-            <p className="brief-text">{c.brief}</p>
+            <p className={decisionExercise ? 'brief-text decision-brief' : 'brief-text'}>
+              {c.brief}
+            </p>
             {c.context.instructions && (
               <p className="context-instruction">{c.context.instructions}</p>
             )}
@@ -239,7 +241,7 @@ export default function Workbench() {
                     <div>
                       <strong>{k.label}</strong>
                       <span>
-                        {k.phase === 'model'
+                        {k.phase === 'model' || k.type === 'regex'
                           ? 'Evaluated after submission'
                           : 'Live feedback as you type'}
                       </span>
@@ -259,7 +261,7 @@ export default function Workbench() {
             </button>
             {hint && <div className="hint-content">{c.hint}</div>}
           </article>
-          {Object.keys(c.context).length > 0 && (
+          {Object.keys(c.context).some((key) => key !== 'track') && (
             <article className="card context-card">
               <h3>Challenge context</h3>
               {Object.entries(c.context)
@@ -276,7 +278,9 @@ export default function Workbench() {
                 )
                 .map(([k, v]) => (
                   <details key={k}>
-                    <summary>{k.replaceAll('_', ' ')}</summary>
+                    <summary>
+                      {k === 'practice_results' ? 'Practice results' : k.replaceAll('_', ' ')}
+                    </summary>
                     {typeof v === 'string' && !v.includes('\n') ? (
                       <p>{v}</p>
                     ) : (
@@ -313,9 +317,11 @@ export default function Workbench() {
                 <strong>Your workspace</strong>
               </div>
               <span className="mini muted">
-                {c.context.submission_mode === 'code-and-research-notes'
-                  ? 'PROMPT, CODE & NOTES'
-                  : 'PROMPT EDITOR'}
+                {decisionExercise
+                  ? 'YOUR RESPONSE'
+                  : c.context.submission_mode === 'code-and-research-notes'
+                    ? 'PROMPT, CODE & NOTES'
+                    : 'PROMPT EDITOR'}
               </span>
             </div>
             <div className="editor-wrap">
@@ -351,9 +357,13 @@ export default function Workbench() {
                   }
                 }}
                 placeholder={
-                  c.context.submission_mode
-                    ? '# Your implementation, tests, and research notes…\n\nBe specific. Reference the supplied evidence.'
-                    : '# Start with a clear request…\n\nDescribe what you want to build, the language,\nand what a good result looks like.'
+                  decisionExercise
+                    ? 'Start with your two choices, separated by a space. Then explain your answer.'
+                    : c.tags.includes('machine-learning')
+                      ? 'Write the instructions you would give the AI. Include the details it needs and say what you want back.'
+                      : c.context.submission_mode
+                        ? '# Your implementation, tests, and research notes…\n\nBe specific. Reference the supplied evidence.'
+                        : '# Start with a clear request…\n\nDescribe what you want to build, the language,\nand what a good result looks like.'
                 }
               />
             </div>
@@ -604,6 +614,7 @@ export default function Workbench() {
           </section>
         </div>
       </div>
+      {user && <CompareAttempts key={user.id} slug={slug} gradedId={lastGradedId} />}
     </>
   );
 }

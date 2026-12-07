@@ -1,0 +1,82 @@
+slug: agent-negative-max
+level: iterate-and-debug
+position: 7
+published: true
+title: Two green tests and a broken function
+brief: |-
+  Independent exercise • coding-agents
+
+  A coding agent says a function that returns the largest number in a nonempty array is ready. It starts its running maximum at zero, compares each value against it, and returns the final maximum. Its tests passed for [2, 7] and [0]. Choose another input, predict the result, and inspect the test results before approving the change. Make your prediction first, then open Practice results under Challenge context to review the candidate.
+
+  Decision 1. Which extra test exposes the bug?
+  A [2,7] / B [-8,-3] / C [0]
+
+  Decision 2. Which patch generalizes to nonempty arrays?
+  A Initialize from the first element / B Initialize to minus one
+
+  Review the supplied case, record expected and observed results, give the repair instruction and retain the regression test.
+
+  Submission format: start with the two selected letters in order, separated by a space. Then write your response in sentences.
+hint: Try an array in which zero is greater than every input.
+tags:
+  - coding-agents
+  - independent
+token_budget: 180
+xp: 75
+difficulty: 4
+context:
+  track: coding-agents
+  practice_results: |-
+    Candidate results
+    [2, 7] → 7
+    [0] → 0
+    [-8, -3] → 0
+run: null
+checks:
+  - key: decision-one
+    type: regex
+    label: First decision matches the evidence
+    config:
+      pattern: ^\s*B\s+
+      flags: i
+      mustMatch: true
+  - key: decision-two
+    type: regex
+    label: Second decision matches the evidence
+    config:
+      pattern: ^\s*[abc]\s+A\s+
+      flags: i
+      mustMatch: true
+  - key: response
+    type: min_length
+    label: At least eight words including both choices
+    config:
+      words: 8
+  - key: evidence
+    type: regex
+    label: Include the expected result for the supplied regression case.
+    config:
+      pattern: '[-−]3'
+      flags: i
+      mustMatch: true
+  - key: quality-5
+    type: regex
+    label: Contrast expected and observed values
+    config:
+      pattern: (expect|should|want|correct).{0,18}[-−]3.{0,25}(got|actual|return|observed|gave|output).{0,8}0|(got|actual|returned|observed).{0,8}0.{0,22}(expect|should|instead of).{0,12}[-−]3
+      flags: i
+      mustMatch: true
+  - key: quality-6
+    type: regex
+    label: Start with the first element
+    config:
+      pattern: first (element|item|value|number)|\[0\].{0,12}initial
+      flags: i
+      mustMatch: true
+  - key: quality-7
+    type: regex
+    label: Retain regression coverage
+    config:
+      pattern: (original|existing).{0,20}(test|case)|regression
+      flags: i
+      mustMatch: true

@@ -1,91 +1,109 @@
-{
-  'slug': 'debug-data-leakage',
-  'level': 'iterate-and-debug',
-  'position': 3,
-  'published': true,
-  'title': 'Find and repair a leaking evaluation',
-  'brief': 'Diagnose the supplied preprocessing bug. Explain why the reported evaluation is optimistic, repair the workflow with a Pipeline, and write a regression test that catches fitting preprocessing on test data. Cite the scikit-learn guidance used.',
-  'hint': 'The issue is which rows influence fitted preprocessing, not whether transform can be called on test rows.',
-  'tags': ['machine-learning', 'python', 'research', 'testing', 'token-budget'],
-  'token_budget': 240,
-  'xp': 175,
-  'difficulty': 4,
-  'context':
-    {
-      'starter_code': "from sklearn.preprocessing import StandardScaler\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\n\nscaled = StandardScaler().fit_transform(X)\nX_train, X_test, y_train, y_test = train_test_split(scaled, y, random_state=42)\nmodel = LogisticRegression().fit(X_train, y_train)\nprint(model.score(X_test, y_test))\n",
-      'failure_evidence': 'Preprocessing statistics include observations later assigned to the holdout set. A shifted holdout changes the fitted scaling statistics.',
-      'track': 'machine-learning',
-      'submission_mode': 'code-and-research-notes',
-      'learning_objectives':
-        [
-          'Identifies fitting StandardScaler on the complete dataset before splitting as data leakage and explains its effect without asserting a fabricated score.',
-          'Splits raw X and y first, fits a scaler/classifier Pipeline on X_train only, and evaluates on X_test.',
-          'Includes a test using a shifted holdout or fitted mean assertion that would fail for the original implementation and cites official guidance.',
-        ],
-      'references':
-        [
-          {
-            'title': 'Primary library documentation',
-            'url': 'https://scikit-learn.org/stable/common_pitfalls.html',
-          },
-        ],
-      'evaluation_mode': 'static-and-model-review',
-      'instructions': 'Submit your implementation or an actionable implementation prompt, tests, and research notes. Reference the supplied evidence. Do not claim tests ran unless execution evidence is available.',
-    },
-  'run': null,
-  'checks':
-    [
-      {
-        'key': 'requirement-1',
-        'type': 'must_include',
-        'label': 'Addresses leakage',
-        'config': { 'any': ['leakage'], 'match': 'word' },
-      },
-      {
-        'key': 'requirement-2',
-        'type': 'must_include',
-        'label': 'Addresses pipeline',
-        'config': { 'any': ['pipeline'], 'match': 'word' },
-      },
-      {
-        'key': 'requirement-3',
-        'type': 'must_include',
-        'label': 'Addresses train / training',
-        'config': { 'any': ['train', 'training'], 'match': 'word' },
-      },
-      {
-        'key': 'requirement-4',
-        'type': 'must_include',
-        'label': 'Addresses test / pytest',
-        'config': { 'any': ['test', 'pytest'], 'match': 'word' },
-      },
-      {
-        'key': 'solution-quality',
-        'type': 'llm_judge',
-        'label': 'Meets implementation, verification and research criteria',
-        'config':
-          {
-            'rubric': 'Evaluate the learner submission as a practical machine-learning engineering solution or a precise request for one. Assess technical correctness, test coverage and research evidence against the provided context. Keyword repetition alone is insufficient. Do not treat a claimed execution as verified; judge only supplied code and reasoning. An actionable prompt must specify the concrete requirements for every criterion.',
-            'passThreshold': 1,
-            'criteria':
-              [
-                {
-                  'id': 'diagnosis',
-                  'description': 'Identifies fitting StandardScaler on the complete dataset before splitting as data leakage and explains its effect without asserting a fabricated score.',
-                  'weight': 1,
-                },
-                {
-                  'id': 'repair',
-                  'description': 'Splits raw X and y first, fits a scaler/classifier Pipeline on X_train only, and evaluates on X_test.',
-                  'weight': 1,
-                },
-                {
-                  'id': 'regression',
-                  'description': 'Includes a test using a shifted holdout or fitted mean assertion that would fail for the original implementation and cites official guidance.',
-                  'weight': 1,
-                },
-              ],
-          },
-      },
-    ],
-}
+slug: debug-data-leakage
+level: ship-a-full-program
+position: 4
+published: true
+title: Find and repair a leaking evaluation
+brief: Diagnose the supplied preprocessing bug. Explain why the reported evaluation is optimistic, repair the workflow with a Pipeline, and write a regression test that catches fitting preprocessing on test data. Cite the scikit-learn guidance used.
+hint: The issue is which rows influence fitted preprocessing, not whether transform can be called on test rows.
+tags:
+  - machine-learning
+  - python
+  - research
+  - testing
+  - token-budget
+token_budget: 240
+xp: 175
+difficulty: 5
+context:
+  starter_code: |
+    from sklearn.preprocessing import StandardScaler
+    from sklearn.model_selection import train_test_split
+    from sklearn.linear_model import LogisticRegression
+
+    scaled = StandardScaler().fit_transform(X)
+    X_train, X_test, y_train, y_test = train_test_split(scaled, y, random_state=42)
+    model = LogisticRegression().fit(X_train, y_train)
+    print(model.score(X_test, y_test))
+  failure_evidence: Preprocessing statistics include observations later assigned to the holdout set. A shifted holdout changes the fitted scaling statistics.
+  track: machine-learning
+  learning_objectives:
+    - Ask for a leakage diagnosis
+    - Split before fitting
+    - Fit the pipeline only on training data
+    - Prevent fitting on holdout
+    - Ask for a verification case
+    - Request a documented source
+  references:
+    - title: Primary library documentation
+      url: https://scikit-learn.org/stable/common_pitfalls.html
+  evaluation_mode: static-and-model-review
+  instructions: Leakage means test data influenced training. A pipeline groups steps so they can learn from training rows alone. A regression test catches the same mistake if it returns. Write a prompt asking the AI to do the work. Ask it for a test and a source. You do not need to submit code.
+run: null
+checks:
+  - key: quality-1
+    type: regex
+    label: Ask for a leakage diagnosis
+    config:
+      pattern: (explain|diagnose|identify|find).{0,45}leak
+      flags: i
+      mustMatch: true
+  - key: quality-2
+    type: regex
+    label: Split before fitting
+    config:
+      pattern: split.{0,35}(before|first)
+      flags: i
+      mustMatch: true
+  - key: quality-3
+    type: regex
+    label: Fit the pipeline only on training data
+    config:
+      pattern: pipeline.{0,45}train
+      flags: i
+      mustMatch: true
+  - key: quality-4
+    type: regex
+    label: Prevent fitting on holdout
+    config:
+      pattern: fit on (the )?(test|holdout)
+      flags: i
+      mustMatch: false
+  - key: quality-5
+    type: regex
+    label: Ask for a verification case
+    config:
+      pattern: (test|assert|verify|check).{0,35}(case|column|zero|missing|result|mean|length|report|json|target|holdout|constant|input|split|precision|metric|output)
+      flags: i
+      mustMatch: true
+  - key: quality-6
+    type: regex
+    label: Request a documented source
+    config:
+      pattern: (cite|link|reference|use).{0,30}(doc|guide|source|guidance|manual)
+      flags: i
+      mustMatch: true
+  - key: solution-quality
+    type: llm_judge
+    label: Clear instructions for the AI
+    config:
+      rubric: Grade the instructions alone. Accept equivalent requests. The student need not supply code, test results, links or calculations. Reject contradictions and copied task descriptions.
+      criteria:
+        - id: request-0
+          description: Does the prompt ask for this outcome? Ask for a leakage diagnosis
+          weight: 1
+        - id: request-1
+          description: Does the prompt ask for this outcome? Split before fitting
+          weight: 1
+        - id: request-2
+          description: Does the prompt ask for this outcome? Fit the pipeline only on training data
+          weight: 1
+        - id: request-3
+          description: Does the prompt ask for this outcome? Prevent fitting on holdout
+          weight: 1
+        - id: request-4
+          description: Does the prompt ask for this outcome? Ask for a verification case
+          weight: 1
+        - id: request-5
+          description: Does the prompt ask for this outcome? Request a documented source
+          weight: 1
+      passThreshold: 1

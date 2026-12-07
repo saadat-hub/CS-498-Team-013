@@ -1,0 +1,93 @@
+slug: agent-room-shortlist
+level: add-context-and-limits
+position: 6
+published: true
+title: Give the agent the right access
+brief: |-
+  Guided exercise • general-agents
+
+  Your club needs three possible rooms for a 12-person workshop on Tuesday from 2–3 p.m. Available tools can search the room directory, book a room, or email staff. Choose which tools to enable and ask the agent for a shortlist. The organizer will choose the room later.
+
+  Practice materials. The directory shows Alder (16 seats, available), Birch (12, available), Cedar (20, available), Elm (8, available), and Oak (24, occupied). The listings give no projector information. The organizer would like a projector if one is available.
+
+  Decision 1. Which tools do you enable for this task?
+  A Search, booking and email / B Directory search only
+
+  Decision 2. Which shortlist meets capacity and availability?
+  A Alder, Birch, Cedar / B Alder, Elm, Oak
+
+  Write the instruction and return the capacities, availability and projector status for your shortlist.
+
+  Submission format: start with the two selected letters in order, separated by a space. Then write your response in sentences.
+hint: Check the requested action, then eliminate rooms that fail either constraint.
+tags:
+  - general-agents
+  - guided
+token_budget: 120
+xp: 50
+difficulty: 2
+context:
+  track: general-agents
+run: null
+checks:
+  - key: decision-one
+    type: regex
+    label: First decision matches the evidence
+    config:
+      pattern: ^\s*B\s+
+      flags: i
+      mustMatch: true
+  - key: decision-two
+    type: regex
+    label: Second decision matches the evidence
+    config:
+      pattern: ^\s*[abc]\s+A\s+
+      flags: i
+      mustMatch: true
+  - key: response
+    type: min_length
+    label: At least eight words including both choices
+    config:
+      words: 8
+  - key: evidence
+    type: regex
+    label: Address the missing equipment information.
+    config:
+      pattern: projector
+      flags: i
+      mustMatch: true
+  - key: quality-5
+    type: regex
+    label: Match all three rooms to capacities
+    config:
+      pattern: alder.{0,6}16.{0,15}birch.{0,6}12.{0,15}cedar.{0,6}20
+      flags: i
+      mustMatch: true
+  - key: quality-6
+    type: regex
+    label: Flag unknown projector status
+    config:
+      pattern: projector.{0,20}(unknown|unconfirmed|unclear|not listed)
+      flags: i
+      mustMatch: true
+  - key: quality-7
+    type: regex
+    label: Leave booking to the organizer
+    config:
+      pattern: (leave|only|no |do not|don.t).{0,30}book|organizer.{0,20}book
+      flags: i
+      mustMatch: true
+  - key: search
+    type: regex
+    label: Request a search during the workshop window
+    config:
+      pattern: (search|find|list|look up|check).{0,35}tue.{0,22}2.{0,8}3
+      flags: i
+      mustMatch: true
+  - key: availability
+    type: regex
+    label: Report availability for the listed rooms
+    config:
+      pattern: available|free|open at
+      flags: i
+      mustMatch: true

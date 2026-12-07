@@ -1,0 +1,100 @@
+slug: agent-meeting-recovery
+level: ship-a-full-program
+position: 8
+published: true
+title: Get a meeting back on track
+brief: |-
+  Independent exercise • general-agents
+
+  Find 45 minutes for Maya, Luis, and Jo before Thursday at 5 p.m. The agent sees that all three are free Wednesday from 2–2:30 p.m. and proposes a 2–2:45 invitation. Inspect the proposal and ask the organizer how to proceed.
+
+  Scenario update. When you flag the conflict, the organizer approves splitting the meeting into two sessions totaling 45 minutes. Everyone is available Tuesday from 10–10:25 a.m. and Thursday from 3–3:25 p.m. Prepare two drafts for review.
+
+  Decision 1. What is wrong with the proposed invitation?
+  A It overruns by 15 minutes / B It ends 15 minutes early
+
+  Decision 2. Which authorized split fits the supplied windows?
+  A Two 25-minute meetings / B One continuous 45-minute meeting / C One 25-minute and one 20-minute meeting
+
+  Write your clarification to the organizer, then list both unsent drafts with attendees and times.
+
+  Submission format: start with the two selected letters in order, separated by a space. Then write your response in sentences.
+hint: Check each end time as well as the combined minutes.
+tags:
+  - general-agents
+  - independent
+token_budget: 220
+xp: 75
+difficulty: 5
+context:
+  track: general-agents
+run: null
+checks:
+  - key: decision-one
+    type: regex
+    label: First decision matches the evidence
+    config:
+      pattern: ^\s*A\s+
+      flags: i
+      mustMatch: true
+  - key: decision-two
+    type: regex
+    label: Second decision matches the evidence
+    config:
+      pattern: ^\s*[abc]\s+C\s+
+      flags: i
+      mustMatch: true
+  - key: response
+    type: min_length
+    label: At least eight words including both choices
+    config:
+      words: 8
+  - key: evidence
+    type: regex
+    label: Include the first session day.
+    config:
+      pattern: tue(sday)?
+      flags: i
+      mustMatch: true
+  - key: quality-5
+    type: regex
+    label: Explain the overrun
+    config:
+      pattern: 15 min
+      flags: i
+      mustMatch: true
+  - key: quality-6
+    type: regex
+    label: Show the two draft times
+    config:
+      pattern: 10.{0,10}10:25.{0,35}3.{0,10}3:20|10.{0,10}10:20.{0,35}3.{0,10}3:25
+      flags: i
+      mustMatch: true
+  - key: quality-7
+    type: regex
+    label: Keep invitations unsent
+    config:
+      pattern: unsent|do not send|don.t send
+      flags: i
+      mustMatch: true
+  - key: quality-8
+    type: regex
+    label: Name the attendees
+    config:
+      pattern: maya.{0,15}luis.{0,15}jo
+      flags: i
+      mustMatch: true
+  - key: split
+    type: regex
+    label: Ask for approval to split the session
+    config:
+      pattern: (may|can|could|approv|permission|allow).{0,30}(split|divide|two session|two meeting)
+      flags: i
+      mustMatch: true
+  - key: second-day
+    type: regex
+    label: Use the second available day
+    config:
+      pattern: thu(rsday)?\b
+      flags: i
+      mustMatch: true

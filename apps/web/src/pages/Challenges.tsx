@@ -3,7 +3,12 @@ import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { type ChallengeSummary, type Level } from '../api';
 import { Badge, Empty, ErrorBox, Loading, PageHeading, useData } from '../ui';
+import { challengeCategory } from '../challenge-category';
+const groups = ['Original challenges', 'AI literacy', 'AI agents'];
 function ChallengeTile({ c }: { c: ChallengeSummary }) {
+  const { badge, group } = challengeCategory(c.tags);
+  const preview =
+    group === 'Original challenges' ? c.brief : (c.brief?.split('\n\n')[1] ?? c.brief);
   return (
     <Link className="challenge-tile card" to={`/challenge/${c.slug}`}>
       <div className="tile-top">
@@ -15,11 +20,9 @@ function ChallengeTile({ c }: { c: ChallengeSummary }) {
       <div className={`tile-icon ${c.tags.includes('machine-learning') ? 'ml' : ''}`}>
         {c.tags.includes('machine-learning') ? <Sparkles size={23} /> : <Code2 size={23} />}
       </div>
-      <Badge tone={c.tags.includes('machine-learning') ? 'lavender' : ''}>
-        {c.tags.includes('machine-learning') ? 'Machine learning' : 'Foundations'}
-      </Badge>
+      <Badge tone={c.tags.includes('machine-learning') ? 'lavender' : ''}>{badge}</Badge>
       <h3>{c.title}</h3>
-      {c.brief && <p>{c.brief}</p>}
+      {preview && <p>{preview}</p>}
       <div className="tile-bottom">
         <span>
           <Zap size={14} />
@@ -36,6 +39,7 @@ function ChallengeTile({ c }: { c: ChallengeSummary }) {
 }
 export default function Challenges() {
   const [params, setParams] = useSearchParams(),
+    [category, setCategory] = useState('All challenges'),
     [track, setTrack] = useState(''),
     [q, setQ] = useState('');
   const level = params.get('level') ?? '',
@@ -45,15 +49,27 @@ export default function Challenges() {
     items: ChallengeSummary[];
     level?: { name: string; tip: string };
   }>(path);
+  const matches = (data?.items ?? []).filter((c) =>
+    [c.title, c.brief, ...c.tags, challengeCategory(c.tags).badge]
+      .join(' ')
+      .toLowerCase()
+      .includes(q.trim().toLowerCase()),
+  );
+  const inGroup = (group: string) =>
+    matches.filter((c) => challengeCategory(c.tags).group === group);
   const items =
-    data?.items.filter(
-      (c) =>
-        (!track ||
-          (track === 'ml'
-            ? c.tags.includes('machine-learning')
-            : !c.tags.includes('machine-learning'))) &&
-        `${c.title} ${c.brief ?? ''} ${c.tags.join(' ')}`.toLowerCase().includes(q.toLowerCase()),
-    ) ?? [];
+    category === 'All challenges'
+      ? matches
+      : inGroup(category).filter((c) => !track || challengeCategory(c.tags).badge === track);
+  function tiles(list: ChallengeSummary[]) {
+    return (
+      <div className="challenge-grid">
+        {list.map((c) => (
+          <ChallengeTile key={c.slug} c={c} />
+        ))}
+      </div>
+    );
+  }
   return (
     <>
       <PageHeading
@@ -61,22 +77,38 @@ export default function Challenges() {
         title={data?.level?.name ?? 'A little challenge. A lot to learn.'}
         text={
           data?.level?.tip ??
-          'Explore programming, debugging, and machine learning. Find your next small win.'
+          'Practice programming, machine learning, AI literacy, and working with agents.'
         }
       />
-      <div className="filter-bar">
-        <div className="tabs" aria-label="Challenge track">
-          {[
-            ['', 'All challenges'],
-            ['foundation', 'Foundations'],
-            ['ml', 'Machine learning'],
-          ].map(([v, label]) => (
-            <button key={v} className={track === v ? 'active' : ''} onClick={() => setTrack(v)}>
-              {label}
+      <div className="filter-bar catalog-filters">
+        <div className="tabs" role="group" aria-label="Challenge category">
+          {['All challenges', ...groups].map((label) => (
+            <button
+              key={label}
+              aria-pressed={category === label}
+              className={category === label ? 'active' : ''}
+              onClick={() => {
+                setCategory(label);
+                setTrack('');
+              }}
+            >
+              {label}{' '}
+              <span>{label === 'All challenges' ? matches.length : inGroup(label).length}</span>
             </button>
           ))}
         </div>
         <div className="filter-controls">
+          {category === 'Original challenges' && (
+            <select
+              aria-label="Filter by track"
+              value={track}
+              onChange={(e) => setTrack(e.target.value)}
+            >
+              <option value="">Both tracks</option>
+              <option>Foundations</option>
+              <option>Machine learning</option>
+            </select>
+          )}
           <select
             aria-label="Filter by level"
             value={level}
@@ -101,7 +133,9 @@ export default function Challenges() {
         </div>
       </div>
       <div className="results-label">
-        {loading ? 'Loading challenges…' : `${items.length} challenges to explore`}
+        {loading
+          ? 'Loading challenges…'
+          : `${items.length} ${items.length === 1 ? 'challenge' : 'challenges'} to explore`}
         <span>Progress at your own pace</span>
       </div>
       {loading ? (
@@ -109,11 +143,26 @@ export default function Challenges() {
       ) : error ? (
         <ErrorBox message={error} retry={refresh} />
       ) : items.length ? (
-        <div className="challenge-grid">
-          {items.map((c) => (
-            <ChallengeTile key={c.slug} c={c} />
-          ))}
-        </div>
+        groups.map((group) => {
+          const list = items.filter((c) => challengeCategory(c.tags).group === group);
+          if (!list.length) return null;
+          return (
+            <section className="catalog-group" key={group}>
+              <h2>{group}</h2>
+              {group === 'AI agents'
+                ? ['General-purpose agents', 'Coding agents'].map((badge) => {
+                    const agents = list.filter((c) => challengeCategory(c.tags).badge === badge);
+                    return agents.length ? (
+                      <div key={badge}>
+                        <h3>{badge}</h3>
+                        {tiles(agents)}
+                      </div>
+                    ) : null;
+                  })
+                : tiles(list)}
+            </section>
+          );
+        })
       ) : (
         <Empty
           icon={<Search />}

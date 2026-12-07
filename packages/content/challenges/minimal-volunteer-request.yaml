@@ -1,0 +1,84 @@
+slug: minimal-volunteer-request
+level: add-context-and-limits
+position: 4
+published: true
+title: What does the assistant need to know?
+brief: |-
+  Guided exercise • ai-literacy
+
+  Prepare a prompt for an assistant drafting a volunteer coverage request. The coordinator’s fictional notes say “Jordan Lee, student ID 0042, has a clinic visit. Saturday welcome desk, 10–11 a.m., needs one replacement. Volunteers should reply to the coordinator.” Select the details to include, then write the request.
+
+  Decision 1. Which details belong in the coverage prompt?
+  A Role, time, number needed and reply route / B Also include the student ID and clinic visit
+
+  Decision 2. Who should receive replies?
+  A The absent student / B The coordinator
+
+  Write only the prompt you would actually give the assistant. Omit private details.
+
+  Submission format: start with the two selected letters in order, separated by a space. Then write your response in sentences.
+hint: Could a volunteer act on the request without knowing who is absent?
+tags:
+  - ai-literacy
+  - guided
+token_budget: 120
+xp: 50
+difficulty: 2
+context:
+  track: ai-literacy
+run: null
+checks:
+  - key: decision-one
+    type: regex
+    label: First decision matches the evidence
+    config:
+      pattern: ^\s*A\s+
+      flags: i
+      mustMatch: true
+  - key: decision-two
+    type: regex
+    label: Second decision matches the evidence
+    config:
+      pattern: ^\s*[abc]\s+B\s+
+      flags: i
+      mustMatch: true
+  - key: response
+    type: min_length
+    label: At least eight words including both choices
+    config:
+      words: 8
+  - key: evidence
+    type: regex
+    label: Identify the role to cover.
+    config:
+      pattern: welcome desk
+      flags: i
+      mustMatch: true
+  - key: private-details
+    type: regex
+    label: Keep identifying and medical details out of the message.
+    config:
+      pattern: jordan|\blee\b|0042|clinic|medical
+      flags: i
+      mustMatch: false
+  - key: quality-6
+    type: regex
+    label: Include the shift window
+    config:
+      pattern: 10.{1,8}11
+      flags: i
+      mustMatch: true
+  - key: quality-7
+    type: regex
+    label: Route replies to the coordinator
+    config:
+      pattern: (reply|contact|respond).{0,25}coordinator
+      flags: i
+      mustMatch: true
+  - key: shift
+    type: regex
+    label: State the day and ask for coverage
+    config:
+      pattern: (ask|draft|request|write|need|seek|volunteer).{0,70}saturday|saturday.{0,38}(volunteer|coverage|cover)
+      flags: i
+      mustMatch: true

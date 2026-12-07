@@ -25,7 +25,7 @@ afterAll(async () => {
 async function submission(key: string) {
   return one(
     db,
-    "INSERT INTO submissions(user_id,challenge_id,challenge_version_id,idempotency_key,prompt,prompt_sha256,token_count,token_counter,token_budget) VALUES($1,$2,$3,$4,'Return JSON only','hash',4,'estimate:v1',$5) RETURNING *",
+    "INSERT INTO submissions(user_id,challenge_id,challenge_version_id,idempotency_key,prompt,prompt_sha256,token_count,token_counter,token_budget) VALUES($1,$2,$3,$4,'Return a user profile as JSON only.','hash',4,'estimate:v1',$5) RETURNING *",
     [user.id, version.id, version.version, key, version.token_budget],
   );
 }

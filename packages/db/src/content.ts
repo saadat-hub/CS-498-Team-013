@@ -5,6 +5,11 @@ export async function syncContent(db: Database, actor: string | null = null) {
   const content = await loadContent();
   return db.tx(async (q) => {
     await q.query('LOCK TABLE challenges IN EXCLUSIVE MODE');
+    // Free occupied slots before moving challenges between levels. Keep past submissions linked.
+    await q.query(`WITH slots AS (
+      SELECT id, row_number() OVER (ORDER BY id) AS n FROM challenges WHERE position < 100
+    ) UPDATE challenges c SET position = slots.n + (SELECT greatest(100,max(position)) FROM challenges)
+      FROM slots WHERE c.id = slots.id`);
     const summary = { created: 0, updated: 0, unpublished: 0 };
     for (const l of content.levels)
       await q.query(
@@ -92,6 +97,9 @@ export async function syncContent(db: Database, actor: string | null = null) {
     const missing = await q.query(
       'UPDATE challenges SET published=false WHERE published=true AND NOT(slug=ANY($1::text[])) RETURNING id',
       [content.challenges.map((c) => c.slug)],
+    );
+    await q.query(
+      'DELETE FROM daily_challenges WHERE date >= CURRENT_DATE AND challenge_id IN (SELECT id FROM challenges WHERE NOT published)',
     );
     summary.unpublished = missing.rows.length;
     await q.query('INSERT INTO audit_log(actor_id,action,data) VALUES($1,$2,$3)', [

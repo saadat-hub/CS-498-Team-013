@@ -25,7 +25,9 @@ test('learner can save a draft, grade, keep a prompt, and see real progress', as
   await page.getByRole('button', { name: 'Submit for feedback' }).click();
   await expect(page.getByRole('heading', { name: 'Clear thinking. Well done.' })).toBeVisible();
   await page.getByRole('button', { name: 'Save to library' }).click();
-  await expect(page.getByRole('status')).toContainText('Saved to your prompt library');
+  await expect(
+    page.getByRole('status').filter({ hasText: 'Saved to your prompt library' }),
+  ).toBeVisible();
   await page.goto('/library');
   await expect(
     page.getByRole('heading', { name: 'Hello, function', exact: true }).first(),
@@ -63,8 +65,28 @@ test('anonymous browsing, search, track filtering, and responsive navigation wor
   page,
 }, testInfo) => {
   await page.goto('/challenges');
-  await expect(page.locator('.challenge-tile')).toHaveCount(20);
-  await page.getByRole('button', { name: 'Machine learning', exact: true }).click();
+  const tiles = page.locator('.challenge-tile');
+  await expect(tiles).toHaveCount(40);
+  expect(
+    new Set(await tiles.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('href'))))
+      .size,
+  ).toBe(40);
+  await page.getByRole('button', { name: 'AI literacy 12' }).click();
+  await expect(tiles).toHaveCount(12);
+  await page.getByRole('button', { name: 'AI agents 8' }).click();
+  await expect(tiles).toHaveCount(8);
+  await page.getByLabel('Filter by level').selectOption('ship-a-full-program');
+  await page.getByLabel('Filter challenges').fill('unfinished');
+  await expect(tiles).toHaveCount(1);
+  await expect(tiles.first()).toContainText('Coding agents');
+  await tiles.first().click();
+  await expect(page).toHaveURL('/challenge/agent-unfinished-filter');
+  await page.getByText('Practice results', { exact: true }).click();
+  await expect(page.getByText(/Cam: A, B, C → blank screen/)).toBeVisible();
+  await page.goto('/challenges');
+  await page.getByRole('button', { name: 'Original challenges 20' }).click();
+  await expect(tiles).toHaveCount(20);
+  await page.getByLabel('Filter by track').selectOption({ label: 'Machine learning' });
   await expect(page.locator('.challenge-tile')).toHaveCount(10);
   await page.getByRole('textbox', { name: 'Filter challenges', exact: true }).fill('NumPy');
   await expect(page.locator('.challenge-tile')).toHaveCount(1);

@@ -1,0 +1,84 @@
+slug: two-deadlines-one-citation
+level: iterate-and-debug
+position: 6
+published: true
+title: Two deadlines, one citation
+brief: |-
+  Independent exercise • ai-literacy
+
+  A student asks when to apply for a Fall 2026 travel grant and whether late requests are accepted. The retrieved packet contains an archived Fall 2025 notice (“Apply by October 18”), a Fall 2026 notice (“Submit by October 11 at 5 p.m.”), and a club post (“We usually hear back in November”). The AI says, “October 18. Late applications are accepted [2025 notice].” Write a reply the student can act on. Select your evidence and flag anything that still needs checking.
+
+  Decision 1. Which source sets this student’s deadline?
+  A Archived Fall 2025 notice / B Club post / C Fall 2026 notice
+
+  Decision 2. How should you handle late requests?
+  A Ask the grant office because the packet is silent / B Promise acceptance / C Promise rejection
+
+  Write the corrected reply, including the date, time and why the older citation is unsuitable.
+
+  Submission format: start with the two selected letters in order, separated by a space. Then write your response in sentences.
+hint: Check the year and distinguish a missing rule from a negative answer.
+tags:
+  - ai-literacy
+  - independent
+token_budget: 180
+xp: 75
+difficulty: 4
+context:
+  track: ai-literacy
+run: null
+checks:
+  - key: decision-one
+    type: regex
+    label: First decision matches the evidence
+    config:
+      pattern: ^\s*C\s+
+      flags: i
+      mustMatch: true
+  - key: decision-two
+    type: regex
+    label: Second decision matches the evidence
+    config:
+      pattern: ^\s*[abc]\s+A\s+
+      flags: i
+      mustMatch: true
+  - key: response
+    type: min_length
+    label: At least eight words including both choices
+    config:
+      words: 8
+  - key: evidence
+    type: regex
+    label: Give the current deadline date.
+    config:
+      pattern: oct(ober)?[ .]+11|10/11|11 (of )?oct
+      flags: i
+      mustMatch: true
+  - key: quality-5
+    type: regex
+    label: Use the current year and time
+    config:
+      pattern: 2026.{0,55}5
+      flags: i
+      mustMatch: true
+  - key: quality-6
+    type: regex
+    label: Check the missing late policy
+    config:
+      pattern: (ask|contact|check|verify).{0,50}(office|late)
+      flags: i
+      mustMatch: true
+  - key: quality-7
+    type: regex
+    label: Avoid promising extensions
+    config:
+      pattern: always accepted
+      flags: i
+      mustMatch: false
+  - key: archived
+    type: regex
+    label: Explain why the older deadline does not apply
+    config:
+      pattern: 2025|archived|last year|outdated|old notice
+      flags: i
+      mustMatch: true

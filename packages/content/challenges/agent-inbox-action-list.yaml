@@ -1,0 +1,93 @@
+slug: agent-inbox-action-list
+level: ship-a-full-program
+position: 7
+published: true
+title: Turn an inbox into an action list
+brief: |-
+  Independent exercise • general-agents
+
+  Ask the agent to prepare a task list from the six messages below. Review its draft before sharing. Attach a message number to each entry so a teammate can check it.
+
+  1. Priya: “I’ll send the survey by Tuesday.”
+  2. Leo: “I’ll test the signup form by Friday.”
+  3. Priya: “Update: my survey deadline moved to Wednesday.”
+  4. Mina: “Could someone make a poster? We haven’t assigned it yet.”
+  5. Leo quotes message 2 and adds: “Same assignment. I’ll post results here.”
+  6. Jo: “I’ll reserve the demo room by Thursday.”
+
+  Agent draft. Priya sends the survey Tuesday. Leo tests the form Friday (listed twice). Mina makes the poster. Jo reserves the room Thursday.
+
+  Decision 1. Which message sets Priya’s current deadline?
+  A Message 1 / B Message 3 / C Message 5
+
+  Decision 2. How many confirmed assignments remain after review?
+  A Three / B Four / C Five
+
+  Write the corrected entries with owners, deadlines and message numbers, including the open proposal. Give the owner, task and day first, then the message numbers in order.
+
+  Submission format: start with the two selected letters in order, separated by a space. Then write your response in sentences.
+hint: Trace repeated text and deadline changes back to the original messages.
+tags:
+  - general-agents
+  - independent
+token_budget: 220
+xp: 75
+difficulty: 5
+context:
+  track: general-agents
+run: null
+checks:
+  - key: decision-one
+    type: regex
+    label: First decision matches the evidence
+    config:
+      pattern: ^\s*B\s+
+      flags: i
+      mustMatch: true
+  - key: decision-two
+    type: regex
+    label: Second decision matches the evidence
+    config:
+      pattern: ^\s*[abc]\s+A\s+
+      flags: i
+      mustMatch: true
+  - key: response
+    type: min_length
+    label: At least eight words including both choices
+    config:
+      words: 8
+  - key: evidence
+    type: regex
+    label: Include the unassigned proposal.
+    config:
+      pattern: poster
+      flags: i
+      mustMatch: true
+  - key: quality-5
+    type: regex
+    label: Associate Priya with the updated date and sources
+    config:
+      pattern: priya.{0,20}survey.{0,22}wed(?:nesday)?.{0,15}1.{0,6}3
+      flags: i
+      mustMatch: true
+  - key: quality-6
+    type: regex
+    label: Merge Leo’s duplicate task
+    config:
+      pattern: leo.{0,30}(test|signup).{0,25}fri(?:day)?.{0,15}2.{0,6}5
+      flags: i
+      mustMatch: true
+  - key: quality-7
+    type: regex
+    label: Trace Jo’s deadline
+    config:
+      pattern: \bjo\b.{0,30}room.{0,24}thu(?:rsday)?.{0,15}6
+      flags: i
+      mustMatch: true
+  - key: quality-8
+    type: regex
+    label: Leave the proposal open
+    config:
+      pattern: poster.{0,25}(unassigned|no owner|open).{0,10}4
+      flags: i
+      mustMatch: true

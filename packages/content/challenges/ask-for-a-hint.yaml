@@ -1,0 +1,84 @@
+slug: ask-for-a-hint
+level: say-what-you-want
+position: 7
+published: true
+title: Ask for a hint you can use
+brief: |-
+  Guided exercise • ai-literacy
+
+  Your course permits AI hints on practice problems. You are finding the median of 8, 2, and 5. Your attempt says “2 is in the middle of the list.” Ask for a hint that leaves the calculation to you, then revise your attempt.
+
+  Decision 1. Which request leaves the learning step to you?
+  A Give me the final median / B Give me one hint about choosing the middle position
+
+  Decision 2. What should you do before selecting the middle position?
+  A Sort the values / B Add them all
+
+  Write your hint request, then show the ordered values, median and the assumption you corrected.
+
+  Submission format: start with the two selected letters in order, separated by a space. Then write your response in sentences.
+hint: Try arranging the same values in a different order. Should the median change?
+tags:
+  - ai-literacy
+  - guided
+token_budget: 100
+xp: 50
+difficulty: 1
+context:
+  track: ai-literacy
+run: null
+checks:
+  - key: decision-one
+    type: regex
+    label: First decision matches the evidence
+    config:
+      pattern: ^\s*B\s+
+      flags: i
+      mustMatch: true
+  - key: decision-two
+    type: regex
+    label: Second decision matches the evidence
+    config:
+      pattern: ^\s*[abc]\s+A\s+
+      flags: i
+      mustMatch: true
+  - key: response
+    type: min_length
+    label: At least eight words including both choices
+    config:
+      words: 8
+  - key: evidence
+    type: regex
+    label: Give the median.
+    config:
+      pattern: \b5\b|\bfive\b
+      flags: i
+      mustMatch: true
+  - key: quality-5
+    type: regex
+    label: Show the ordered values
+    config:
+      pattern: 2[, ]+5[, ]+8
+      flags: i
+      mustMatch: true
+  - key: quality-6
+    type: regex
+    label: Explain your original mistake
+    config:
+      pattern: (assum|wrong|mistake|forgot|thought).{0,45}(order|sort|middle|position)
+      flags: i
+      mustMatch: true
+  - key: hint-request
+    type: regex
+    label: Ask for guidance on the next step
+    config:
+      pattern: (hint|what should|how (do|can|should)|which step|what (step|do)|guide me)
+      flags: i
+      mustMatch: true
+  - key: median
+    type: regex
+    label: Give the final median
+    config:
+      pattern: median.{0,10}(5|five)|(5|five).{0,12}median
+      flags: i
+      mustMatch: true
