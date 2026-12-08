@@ -3734,6 +3734,9 @@ label select {
 .learn-intro > .btn {
   justify-self: start;
 }
+.learn-intro > .inline-actions {
+  flex-wrap: wrap;
+}
 .learn-section {
   display: grid;
   gap: 16px;

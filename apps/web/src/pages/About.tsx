@@ -6,43 +6,56 @@ export default function About() {
     <div className="learn-page">
       <PageHeading
         eyebrow="ABOUT PROMPT LAB"
-        title="Learn to work with AI, one small task at a time."
-        text="A place to practice asking clear questions, checking answers, and deciding what to do next. Start with what you know."
+        title="An AI education platform for beginners and intermediate learners"
+        text="Explore how AI works, practice using it on concrete tasks, and learn to judge its answers for yourself."
       />
-      <section className="card learn-intro">
-        <h2>You can start here.</h2>
+      <section className="card learn-intro" aria-labelledby="why-prompt-lab">
+        <h2 id="why-prompt-lab">Why Prompt Lab exists</h2>
         <p>
-          If you have ever typed a question into an AI chat, you have written a prompt. A prompt is
-          simply the instruction you give an AI tool. Prompt Lab helps you make that instruction
-          clearer and judge whether the answer is useful.
+          AI is becoming part of how students learn and how technologists build software. Using it
+          responsibly takes practice. You need to know when to ask for help, what to check, and
+          which decisions you need to make yourself.
         </p>
         <p>
-          You can begin without coding experience. Some later challenges introduce programming and
-          machine learning, which means teaching a computer to find patterns in examples.
+          You can open an AI chat and try a prompt on your own. Prompt Lab gives that practice a
+          starting point with curated challenges, examples, clear requirements, and feedback you can
+          use to revise. You can begin without coding experience, find a topic that interests you,
+          and follow it further through courses and documentation.
         </p>
-        <Link className="btn primary" to="/challenge/hello-function">
-          Try your first challenge
-        </Link>
+        <div className="inline-actions">
+          <Link className="btn primary" to="/challenges">
+            Browse the challenges
+          </Link>
+          <Link className="btn secondary" to="/resources">
+            Explore learning resources
+          </Link>
+        </div>
       </section>
       <section className="learn-section" aria-labelledby="practice-title">
-        <h2 id="practice-title">What you will practice</h2>
+        <h2 id="practice-title">What you’ll practice in 40 challenges</h2>
+        <p className="learn-description">
+          Write prompts and explain decisions within a token budget. Tokens are the pieces of text
+          an AI model processes. A small budget asks you to choose the details that matter and state
+          the requirements clearly. Use the feedback to revise and Compare Attempts to see what
+          changed.
+        </p>
         <div className="learn-grid">
           {[
             [
-              'Make a clear request',
-              'Say what you want, add the facts the AI needs, and set limits on the answer.',
+              'Prompting fundamentals',
+              'Describe a task, include the context it needs, and specify what a successful answer should contain.',
             ],
             [
-              'Check the evidence',
-              'Notice missing information, made-up claims, and answers that sound convincing but need checking.',
+              'Machine learning with scikit-learn',
+              'Work through Python examples that ask you to choose an evaluation metric, diagnose data leakage, or test a fix.',
             ],
             [
-              'Guide an AI agent',
-              'An agent can use tools to take several steps. Practice setting boundaries and checking what it actually finished.',
+              'AI agents',
+              'Set boundaries for an AI tool that can take multiple steps. Define what success looks like, then verify what the agent actually did.',
             ],
             [
-              'Improve your next attempt',
-              'Use feedback and Compare Attempts to see which edits helped and which requirements still need attention.',
+              'AI literacy',
+              'Check a claim against its source, ask for a hint, and explain whether a convincing answer holds up.',
             ],
           ].map(([title, text]) => (
             <article className="card learn-card" key={title}>
@@ -52,40 +65,30 @@ export default function About() {
           ))}
         </div>
       </section>
-      <section className="card learn-intro">
-        <h2>What does a clearer prompt look like?</h2>
-        <div className="learn-grid prompt-example">
-          <div>
-            <h3>A starting point</h3>
-            <p>“Explain AI.”</p>
-          </div>
-          <div>
-            <h3>A more specific request</h3>
-            <p>
-              “Explain how a spam filter learns from examples. Write three short sentences for a
-              beginner and use everyday words.”
-            </p>
-          </div>
-        </div>
+      <section className="card learn-intro" aria-labelledby="independent-thinking">
+        <h2 id="independent-thinking">Keep the thinking in your hands</h2>
         <p>
-          The second request names the topic, the reader, and the length. You can then check the
-          answer against those requirements.
+          Make your own attempt first. When you’re stuck, ask for a hint or a question that helps
+          you see the next step. When you’re designing something, decide what it should do and how
+          you’ll test it before asking an AI agent to build it. You should be able to explain your
+          reasoning and defend your choices after the AI is gone.
         </p>
-      </section>
-      <section className="card learn-intro">
-        <h2>Learn by trying, then reviewing.</h2>
+        <blockquote className="prompt-example">
+          “I’ve made an attempt. Ask me one question about my reasoning and wait for my answer
+          before giving me a hint.”
+        </blockquote>
         <p>
-          Choose a challenge, read its requirements, and write your response in your own words.
-          Submit it for feedback, revise it, and compare your attempts. A passing result means your
-          response met the exercise’s checks. Keep reviewing important facts and any code before
-          using them elsewhere.
+          The AI Fluency for Students course in our Resources collection explores AI as a learning
+          partner. You can put that idea into practice with study or learning modes, or ask a chat
+          model to tutor you Socratically by asking questions like the one above. Then try the
+          problem again and explain the solution in your own words.
         </p>
         <div className="inline-actions">
-          <Link className="btn secondary" to="/roadmap">
-            Explore the learning roadmap
+          <Link className="btn secondary" to="/challenge/ask-for-a-hint">
+            Try the hint challenge
           </Link>
-          <Link className="text-button" to="/faq">
-            Read the FAQ
+          <Link className="text-button" to="/roadmap">
+            Explore the learning roadmap
           </Link>
         </div>
       </section>
