@@ -1,6 +1,18 @@
+import { useState } from 'react';
+import { publications, type Publication } from '../../../../packages/shared/src/publications';
+import { PublicationPreview } from '../components/PublicationPreview';
 import { PageHeading } from '../ui';
 
-const groups = [
+interface Resource {
+  title: string;
+  url: string;
+  kind: string;
+  text: string;
+  access: string;
+  publication?: Publication;
+}
+
+const groups: { title: string; intro: string; items: Resource[] }[] = [
   {
     title: 'Courses and guided practice',
     intro:
@@ -31,17 +43,18 @@ const groups = [
     ],
   },
   {
-    title: 'Newsletters and creators',
+    title: 'Recommended reading',
     intro:
       'Read practical examples and different perspectives. Try an idea yourself and check the evidence behind it.',
     items: [
-      {
-        title: 'Ethan Mollick · One Useful Thing',
-        url: 'https://www.oneusefulthing.org/',
-        kind: 'Substack · Beginner friendly',
-        text: 'Research-informed writing about AI in work, learning, and everyday life. A useful companion to the AI literacy exercises.',
-        access: 'Read published posts and review subscription options on the site.',
-      },
+      ...publications.map((publication) => ({
+        title: publication.title,
+        url: publication.url,
+        kind: 'Substack',
+        text: publication.text,
+        access: publication.author,
+        publication,
+      })),
       {
         title: 'Simon Willison’s Weblog',
         url: 'https://simonwillison.net/',
@@ -83,6 +96,7 @@ const groups = [
 ];
 
 export default function Resources() {
+  const [publication, setPublication] = useState<Publication | null>(null);
   return (
     <div className="learn-page">
       <PageHeading
@@ -128,11 +142,29 @@ export default function Resources() {
                 </h3>
                 <p>{item.text}</p>
                 <p className="resource-access">{item.access}</p>
+                {item.publication && (
+                  <button
+                    className="btn resource-preview-button"
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-label={`Preview recent articles from ${item.title}`}
+                    onClick={() => setPublication(item.publication ?? null)}
+                  >
+                    Preview recent articles
+                  </button>
+                )}
               </article>
             ))}
           </div>
         </section>
       ))}
+      {publication && (
+        <PublicationPreview
+          key={publication.id}
+          publication={publication}
+          onClose={() => setPublication(null)}
+        />
+      )}
       <p className="learn-description">
         Links reviewed December 8, 2026. External resources open in a new tab. Course availability,
         pricing, and account requirements can change. These providers manage their own content.

@@ -3820,6 +3820,56 @@ label select {
   border-top: 1px solid var(--line);
   font-size: 0.875rem;
 }
+.resource-preview-button {
+  align-self: flex-start;
+}
+.publication-preview {
+  width: min(42rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: clamp(1rem, 4vw, 1.75rem);
+  overflow: auto;
+  color: inherit;
+}
+.publication-preview::backdrop {
+  background: rgb(12 30 26 / 60%);
+}
+.publication-preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.publication-preview-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.publication-preview-list li {
+  border-top: 1px solid var(--line);
+  padding-block: 1rem;
+}
+.publication-preview-list h3 {
+  margin-bottom: 0.25rem;
+}
+.publication-preview-list a {
+  color: var(--teal-dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.publication-preview-list time,
+.publication-preview-list p {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.publication-preview-list p {
+  margin-top: 0.4rem;
+}
+.publication-preview > .learn-link {
+  display: inline-block;
+  margin-top: 1rem;
+}
 @media (max-width: 700px) {
   .learn-grid {
     grid-template-columns: minmax(0, 1fr);

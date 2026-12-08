@@ -21,6 +21,8 @@ import {
 } from './services/queries.js';
 import { syncContent } from '../../../packages/db/src/content.js';
 import { refreshStats } from './services/progress.js';
+import { publications } from '../../../packages/shared/src/publications.js';
+import { recentArticles } from './services/publications.js';
 const prompt = z
   .string()
   .min(1)
@@ -57,6 +59,17 @@ export async function routes(
 ) {
   const get = (path: string, fn: any) => app.get(`/api/v1${path}`, fn);
   const post = (path: string, fn: any) => app.post(`/api/v1${path}`, fn);
+  app.get<{ Params: { id: string } }>('/api/v1/publications/:id/articles', async (request) => {
+    const publication = publications.find(({ id }) => id === request.params.id);
+    if (!publication) return fail(404, 'publication_not_found', 'Publication not found');
+
+    try {
+      return { articles: await recentArticles(publication) };
+    } catch (err) {
+      request.log.warn({ err, publication: publication.id }, 'Publication feed unavailable');
+      fail(502, 'publication_feed_unavailable', 'Recent articles are unavailable');
+    }
+  });
   get('/me', async (r: any) => publicUser(requireUser(r)));
   app.patch('/api/v1/me', async (r) => {
     const u = requireUser(r),
