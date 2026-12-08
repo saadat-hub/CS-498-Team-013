@@ -1,7 +1,8 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { PageHeading } from '../ui';
 
-const sections = [
+const sections: { title: string; questions: [question: string, answer: ReactNode][] }[] = [
   {
     title: 'Getting started',
     questions: [
@@ -77,6 +78,65 @@ const sections = [
       ],
     ],
   },
+  {
+    title: "Questions on everyone's mind",
+    questions: [
+      [
+        'Will AI kill everyone?',
+        <>
+          Nobody can say with confidence how likely an AI catastrophe is. Researchers disagree about
+          what future systems will be capable of and how much safeguards can reduce the risks. When
+          you hear a prediction, ask what evidence it rests on and what would have to happen for it
+          to come true.{' '}
+          <a
+            className="learn-link"
+            href="https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026"
+          >
+            Read the International AI Safety Report
+          </a>
+          .
+        </>,
+      ],
+      [
+        'Is AI taking my job?',
+        <>
+          Nobody can tell you what will happen to your particular job. Start with what you actually
+          do in a week. Which tasks could AI help with today? Which still need your judgment, and
+          who would check the result? The answers will look different for different jobs and
+          workplaces.{' '}
+          <a
+            className="learn-link"
+            href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure"
+          >
+            Read the International Labour Organization’s study on generative AI and jobs
+          </a>
+          .
+        </>,
+      ],
+      [
+        'Should I buy Anthropic stock?',
+        <>
+          A great chatbot demo tells you very little about what a share is worth. Nobody can
+          reliably predict how the stock will perform. If you’re curious, look at how the company
+          makes money, what could go wrong, and how much risk you’re comfortable taking. Start with{' '}
+          <a
+            className="learn-link"
+            href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+          >
+            Anthropic’s prospectus
+          </a>{' '}
+          and{' '}
+          <a
+            className="learn-link"
+            href="https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks"
+          >
+            Investor.gov’s guide to stocks
+          </a>
+          .
+        </>,
+      ],
+    ],
+  },
 ];
 
 export default function Faq() {
@@ -85,7 +145,7 @@ export default function Faq() {
       <PageHeading
         eyebrow="HELP & FAQ"
         title="A few answers before you begin."
-        text="Plain-language help for your first challenge, your feedback, and your saved work."
+        text="Plain-language help for using Prompt Lab, plus a few bigger questions about AI."
       />
       <nav className="learn-jump-links" aria-label="FAQ topics">
         {sections.map((s, i) => (
@@ -109,10 +169,10 @@ export default function Faq() {
       ))}
       <div className="callout">
         <div>
-          <strong>Want an example to follow?</strong>
+          <strong>Want to keep learning?</strong>
           <p>
             <Link className="learn-link" to="/about">
-              See a clearer prompt on the About page
+              See how Prompt Lab works
             </Link>{' '}
             or{' '}
             <Link className="learn-link" to="/resources">
