@@ -3,6 +3,8 @@ import {
   ArrowUpRight,
   Bell,
   BookOpen,
+  CircleHelp,
+  Info,
   Check,
   CheckCircle2,
   ChevronRight,
@@ -41,6 +43,9 @@ import Settings from './pages/Settings';
 import SignIn from './pages/SignIn';
 import Workbench from './pages/Workbench';
 import Submissions from './pages/Submissions';
+import About from './pages/About';
+import Faq from './pages/Faq';
+import Resources from './pages/Resources';
 import './styles.css';
 import { Brand, Context, Empty, ErrorBox, Loading, useApp, useData } from './ui';
 function App() {
@@ -99,6 +104,9 @@ const navigation = [
   { to: '/challenges', label: 'Challenges', icon: Layers },
   { to: '/leaderboard', label: 'Leaderboard', icon: Trophy },
   { to: '/library', label: 'Prompt library', icon: BookOpen },
+  { to: '/resources', label: 'Resources', icon: BookOpen },
+  { to: '/about', label: 'About', icon: Info },
+  { to: '/faq', label: 'FAQ', icon: CircleHelp },
 ];
 function Shell() {
   const { user, config, reload } = useApp(),
@@ -311,6 +319,9 @@ function Shell() {
             <Route path="/submissions" element={<Submissions />} />
             <Route path="/leaderboard" element={<Leaderboard />} />
             <Route path="/library" element={<Library />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/faq" element={<Faq />} />
+            <Route path="/resources" element={<Resources />} />
             <Route path="/settings" element={<Settings />} />
             <Route path="/admin" element={<Admin />} />
             <Route path="/onboarding" element={<Settings onboarding />} />
@@ -333,9 +344,11 @@ function Shell() {
         </main>
         <footer className="footer">
           <span>Build understanding. One challenge at a time.</span>
-          <span>
-            Prompt Lab <span className="footer-dot">•</span> Made for curious minds
-          </span>
+          <nav className="learn-footer-links" aria-label="Help and learning">
+            <Link to="/about">About</Link>
+            <Link to="/faq">FAQ</Link>
+            <Link to="/resources">Resources</Link>
+          </nav>
         </footer>
       </div>
     </div>

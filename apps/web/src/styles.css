@@ -148,6 +148,7 @@ code,
   min-height: 100vh;
 }
 .sidebar {
+  overflow-y: auto;
   width: 240px;
   position: fixed;
   inset: 0 auto 0 0;
@@ -234,6 +235,7 @@ code,
   padding: 2px 5px;
 }
 .sidebar-note {
+  flex-shrink: 0;
   margin: 40px 7px 20px;
   border: 1px solid #e2e8dc;
   background: linear-gradient(140deg, #f4f7eb, #f5f7ef);
@@ -2066,7 +2068,7 @@ details pre {
   background: #fafbf8;
   border-radius: 8px;
 }
-.attempt-comparison .sr-only {
+.sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -3700,4 +3702,136 @@ label select {
 }
 .daily-banner h3 {
   overflow-wrap: anywhere;
+}
+
+/* Beginner guides share the workspace's typography, surfaces, and spacing. */
+.learn-page {
+  max-width: 1080px;
+  display: grid;
+  gap: 28px;
+  font-size: 1rem;
+}
+.learn-page .page-heading {
+  margin-bottom: 0;
+}
+.learn-page h2 {
+  font-size: 1.3rem;
+  line-height: 1.45;
+}
+.learn-page h3 {
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+.learn-intro {
+  padding: 28px;
+  display: grid;
+  gap: 16px;
+}
+.learn-intro > p {
+  max-width: 75ch;
+}
+.learn-intro > .btn {
+  justify-self: start;
+}
+.learn-section {
+  display: grid;
+  gap: 16px;
+  scroll-margin-top: 24px;
+}
+.learn-section > h2 {
+  scroll-margin-top: 24px;
+}
+.learn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.learn-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.learn-card p,
+.learn-description {
+  color: var(--muted);
+}
+.prompt-example {
+  padding: 20px;
+  background: #f1f6f2;
+  border-radius: 10px;
+}
+.prompt-example p {
+  margin-top: 10px;
+}
+.learn-jump-links,
+.learn-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.learn-jump-links a,
+.learn-link,
+.resource-card h3 a {
+  color: var(--teal-dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.learn-jump-links a {
+  padding: 6px 0;
+}
+.learn-footer-links a {
+  padding: 8px 0;
+  font-size: 0.875rem;
+}
+.learn-footer-links a:hover {
+  text-decoration: underline;
+}
+.faq-list {
+  padding: 0 24px;
+}
+.faq-list details + details {
+  border-top: 1px solid var(--line);
+}
+.faq-list summary {
+  padding: 20px 0;
+  font-weight: 650;
+  line-height: 1.6;
+  cursor: pointer;
+}
+.faq-list summary:focus-visible {
+  outline: 3px solid #78b7a6;
+  outline-offset: 3px;
+}
+.faq-list details p {
+  padding: 0 0 22px;
+  max-width: 75ch;
+  color: var(--muted);
+}
+.resource-kind {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--teal);
+}
+.resource-card .resource-access {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+}
+@media (max-width: 700px) {
+  .learn-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .learn-intro,
+  .learn-card {
+    padding: 22px;
+  }
+  .faq-list {
+    padding: 0 20px;
+  }
+  .learn-page {
+    gap: 24px;
+  }
 }
