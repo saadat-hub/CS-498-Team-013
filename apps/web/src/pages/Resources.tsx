@@ -12,33 +12,126 @@ interface Resource {
   publication?: Publication;
 }
 
-const groups: { title: string; intro: string; items: Resource[] }[] = [
+interface CourseCategory {
+  title: string;
+  items: Resource[];
+}
+
+type ResourceGroup = { title: string; intro: string } & (
+  | { items: Resource[] }
+  | { categories: CourseCategory[] }
+);
+
+const aiFluencyCourse = 'https://academy.claude.com/courses/ai-fluency-framework-foundations';
+const freeClaudeCourse = 'Free. Sign in to save your progress.';
+const claudeApiCourse =
+  'Free course. Running the exercises requires an API key and may incur charges.';
+
+const groups: ResourceGroup[] = [
   {
-    title: 'Courses and guided practice',
+    title: 'Courses & learning paths',
     intro:
-      'Start with AI fluency, then try a practical course or learn how projects are shared on GitHub.',
-    items: [
+      'Start with AI basics, practice building and evaluating AI tools, or follow a longer learning path.',
+    categories: [
       {
-        title: 'Anthropic · Claude Academy',
-        url: 'https://academy.claude.com/collections/ai-fluency',
-        kind: 'Courses · Beginner',
-        text: 'Learn how to describe a task, delegate work, and evaluate AI answers. Start with AI Fluency: Framework and foundations.',
-        access: 'Browse the lessons and check course sign-in requirements.',
+        title: 'AI foundations',
+        items: [
+          {
+            title: 'AI Fluency: Framework and foundations',
+            url: aiFluencyCourse,
+            kind: 'Anthropic · Beginner · 4 hr',
+            text: 'Decide what to delegate, describe what you need, and check AI responses before using them.',
+            access: freeClaudeCourse,
+          },
+          {
+            title: 'AI Capabilities and Limitations',
+            url: 'https://academy.claude.com/courses/ai-capabilities-and-limitations',
+            kind: 'Anthropic · Beginner · 3.5 hr',
+            text: 'Learn why language models can give convincing wrong answers and how to spot situations that call for closer review.',
+            access: freeClaudeCourse,
+          },
+          {
+            title: 'AI Fluency for Students',
+            url: 'https://academy.claude.com/courses/ai-fluency-for-students',
+            kind: 'Anthropic · Beginner · 3 hr',
+            text: 'Use AI to study, reflect on what you learned, and prepare for career conversations while keeping ownership of your work.',
+            access: freeClaudeCourse,
+          },
+          {
+            title: 'Introduction to Generative AI',
+            url: 'https://www.skills.google/course_templates/536',
+            kind: 'Google Skills · Beginner · 45 min',
+            text: 'Get a short overview of what generative AI does and how it differs from traditional machine learning.',
+            access: 'Sign in to Google Skills to track progress and earn the badge.',
+          },
+          {
+            title: 'Google AI Essentials',
+            url: 'https://www.grow.google/ai-essentials/',
+            kind: 'Google · Beginner · Under 5 hr',
+            text: 'Practice using AI for everyday tasks, writing prompts, and reviewing results responsibly.',
+            access: 'Check enrollment pricing and financial aid options with the course provider.',
+          },
+        ],
       },
       {
-        title: 'Google AI Essentials',
-        url: 'https://grow.google/ai-essentials/',
-        kind: 'Course · Beginner',
-        text: 'Practice using AI for everyday tasks, writing prompts, and reviewing results responsibly. No previous experience is required.',
-        access:
-          'Enrollment is through Coursera. Check current pricing and financial assistance options.',
+        title: 'Building and evaluating AI systems',
+        items: [
+          {
+            title: 'Machine Learning Crash Course',
+            url: 'https://developers.google.com/machine-learning/crash-course',
+            kind: 'Google for Developers · Intermediate',
+            text: 'Practice regression and classification, then explore neural networks, embeddings, and language models through interactive exercises.',
+            access: 'Free. Familiarity with Python and algebra is recommended.',
+          },
+          {
+            title: 'Building with the Claude API',
+            url: 'https://academy.claude.com/courses/building-with-the-claude-api',
+            kind: 'Anthropic · Intermediate · 9 hr',
+            text: 'Make API requests in Python, work with structured output, and build applications that retrieve information and call tools.',
+            access: claudeApiCourse,
+          },
+          {
+            title: 'Tool Use with the Messages API',
+            url: 'https://academy.claude.com/courses/tool-use-with-the-messages-api',
+            kind: 'Anthropic · Intermediate · 1.5 hr',
+            text: 'Learn how to define tools for Claude, run requested tool calls in your application, and pass the results back to the model.',
+            access: claudeApiCourse,
+          },
+          {
+            title: 'Introduction to Evals',
+            url: 'https://academy.claude.com/courses/introduction-to-evals',
+            kind: 'Anthropic · Intermediate · 1 hr',
+            text: 'Build a small set of test cases, grade model answers, and use the results to improve a prompt or choose a model.',
+            access: claudeApiCourse,
+          },
+          {
+            title: 'Introduction to Model Context Protocol',
+            url: 'https://academy.claude.com/courses/introduction-to-model-context-protocol',
+            kind: 'Anthropic · Advanced · 1 hr',
+            text: 'Build a Python client and server that expose tools, resources, and reusable prompts through MCP.',
+            access:
+              'Free course. Assumes Python and API familiarity. Later exercises require an API key.',
+          },
+        ],
       },
       {
-        title: 'GitHub Learn',
-        url: 'https://learn.github.com/',
-        kind: 'Guided learning · Beginner onward',
-        text: 'Explore GitHub’s learning hub for working with code, collaborating on projects, and using developer tools.',
-        access: 'Some hands-on activities require a GitHub account.',
+        title: 'Learning paths and guided practice',
+        items: [
+          {
+            title: 'Google Cloud AI and Machine Learning',
+            url: 'https://cloud.google.com/learn/training/machinelearning-ai',
+            kind: 'Google Cloud · Beginner to advanced',
+            text: 'Explore learning paths for developing, deploying, and maintaining machine learning systems on Google Cloud.',
+            access: 'Some labs and training paths may require credits or a subscription.',
+          },
+          {
+            title: 'GitHub Learn',
+            url: 'https://learn.github.com/',
+            kind: 'GitHub · Beginner onward',
+            text: 'Explore GitHub’s learning hub for working with code, collaborating on projects, and using developer tools.',
+            access: 'Some hands-on activities require a GitHub account.',
+          },
+        ],
       },
     ],
   },
@@ -97,6 +190,38 @@ const groups: { title: string; intro: string; items: Resource[] }[] = [
 
 export default function Resources() {
   const [publication, setPublication] = useState<Publication | null>(null);
+
+  function renderCards(items: Resource[], Heading: 'h3' | 'h4') {
+    return (
+      <div className="learn-grid">
+        {items.map((item) => (
+          <article className="card learn-card resource-card" key={item.url}>
+            <span className="resource-kind">{item.kind}</span>
+            <Heading className="resource-title">
+              <a href={item.url} target="_blank" rel="noopener noreferrer">
+                {item.title}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </Heading>
+            <p>{item.text}</p>
+            <p className="resource-access">{item.access}</p>
+            {item.publication && (
+              <button
+                className="btn resource-preview-button"
+                type="button"
+                aria-haspopup="dialog"
+                aria-label={`Preview recent articles from ${item.title}`}
+                onClick={() => setPublication(item.publication ?? null)}
+              >
+                Preview recent articles
+              </button>
+            )}
+          </article>
+        ))}
+      </div>
+    );
+  }
+
   return (
     <div className="learn-page">
       <PageHeading
@@ -107,15 +232,10 @@ export default function Resources() {
       <section className="card learn-intro">
         <h2>New to AI? Start small.</h2>
         <p>
-          Try the AI fluency collection first. Choose one lesson, practice the idea in Prompt Lab,
-          and reflect on what changed in your next attempt.
+          Try the AI Fluency foundations course first. Choose one lesson, practice the idea in
+          Prompt Lab, and reflect on what changed in your next attempt.
         </p>
-        <a
-          className="btn primary"
-          href="https://academy.claude.com/collections/ai-fluency"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a className="btn primary" href={aiFluencyCourse} target="_blank" rel="noopener noreferrer">
           Explore AI fluency<span className="sr-only"> (opens in a new tab)</span>
         </a>
       </section>
@@ -130,32 +250,18 @@ export default function Resources() {
         <section className="learn-section" key={group.title} aria-labelledby={`resources-${i}`}>
           <h2 id={`resources-${i}`}>{group.title}</h2>
           <p className="learn-description">{group.intro}</p>
-          <div className="learn-grid">
-            {group.items.map((item) => (
-              <article className="card learn-card resource-card" key={item.url}>
-                <span className="resource-kind">{item.kind}</span>
-                <h3>
-                  <a href={item.url} target="_blank" rel="noopener noreferrer">
-                    {item.title}
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                </h3>
-                <p>{item.text}</p>
-                <p className="resource-access">{item.access}</p>
-                {item.publication && (
-                  <button
-                    className="btn resource-preview-button"
-                    type="button"
-                    aria-haspopup="dialog"
-                    aria-label={`Preview recent articles from ${item.title}`}
-                    onClick={() => setPublication(item.publication ?? null)}
-                  >
-                    Preview recent articles
-                  </button>
-                )}
-              </article>
-            ))}
-          </div>
+          {'categories' in group
+            ? group.categories.map((category, j) => (
+                <section
+                  className="resource-category"
+                  key={category.title}
+                  aria-labelledby={`resources-${i}-category-${j}`}
+                >
+                  <h3 id={`resources-${i}-category-${j}`}>{category.title}</h3>
+                  {renderCards(category.items, 'h4')}
+                </section>
+              ))
+            : renderCards(group.items, 'h3')}
         </section>
       ))}
       {publication && (

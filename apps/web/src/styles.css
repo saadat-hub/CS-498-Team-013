@@ -3718,7 +3718,8 @@ label select {
   font-size: 1.3rem;
   line-height: 1.45;
 }
-.learn-page h3 {
+.learn-page h3,
+.learn-page .resource-title {
   font-size: 1.08rem;
   line-height: 1.5;
 }
@@ -3773,7 +3774,7 @@ label select {
 }
 .learn-jump-links a,
 .learn-link,
-.resource-card h3 a {
+.resource-title a {
   color: var(--teal-dark);
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -3808,6 +3809,13 @@ label select {
   padding: 0 0 22px;
   max-width: 75ch;
   color: var(--muted);
+}
+.resource-category {
+  display: grid;
+  gap: 12px;
+}
+.resource-category + .resource-category {
+  margin-top: 8px;
 }
 .resource-kind {
   font-size: 0.875rem;
